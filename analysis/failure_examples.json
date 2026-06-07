@@ -1,0 +1,254 @@
+{
+    "high_entropy_success": [
+        {
+            "query": "Are both schools, Salt Brook Academy and Model Technical Higher Secondary Schools, located in the same country?",
+            "entropy": 0.97372106489153,
+            "budget": 164,
+            "prediction": "yes",
+            "ground_truth": "yes",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "What was President Gerald Ford's middle name?",
+            "entropy": 0.8969936017411317,
+            "budget": 163,
+            "prediction": "Rudolph",
+            "ground_truth": "Rudolph",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "what is the main mineral in lithium batteries",
+            "entropy": 0.899043660306764,
+            "budget": 163,
+            "prediction": "lithium",
+            "ground_truth": "lithium",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "Are both Qaleh Dokhtar, Kohgiluyeh And Boyer-Ahmad and Bokat located in the same country?",
+            "entropy": 0.980867982544485,
+            "budget": 164,
+            "prediction": "yes",
+            "ground_truth": "yes",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "Are Arcata\u2013Eureka Airport and Lake Charles Regional Airport both located in the same country?",
+            "entropy": 0.9606022145658932,
+            "budget": 164,
+            "prediction": "yes",
+            "ground_truth": "yes",
+            "f1": 0.9999999999995
+        }
+    ],
+    "high_entropy_failure": [
+        {
+            "query": "Who wrote the song we'll meet again?",
+            "entropy": 0.9417738231969692,
+            "budget": 163,
+            "prediction": "Unknown",
+            "ground_truth": "The phrase, we\u2019ll meet again, has been used for music, movies and television. It was the title of an episode of True Blood, a song written by English songwriters Ross Parker and Hughie Charles in 1939, and a 2002 film based on a 1999 story by Mary Higgins Clark. The heavy metal band Pantera wrote a song with \u201cWe\u2019ll Meet Again\u201d as its title for their fourth studio album named Power Metal.",
+            "f1": 0.0
+        },
+        {
+            "query": "When did star wars the last jedi cone out?",
+            "entropy": 0.974368491755314,
+            "budget": 164,
+            "prediction": "Star Wars: The Last Jedi was released in 2017",
+            "ground_truth": "Star Wars the Last Jedi had an early premiere viewing at the Shrine Auditorium in Los Angeles on December 9, 2017. It was later released across the United States on December 15, 2017, becoming the seventh-highest-ever grossing film in North America.",
+            "f1": 0.3478260869562343
+        },
+        {
+            "query": "How many episodes of yo kai watch are there?",
+            "entropy": 0.9756088327801768,
+            "budget": 328,
+            "prediction": "There are 10 episodes of Yo-kai Watch Shadowside",
+            "ground_truth": "In February 2018, it was announced that Yo-Kai Watch would end on March 30, 2018, at 214 episodes and was replaced with Yo-kai Watch Shadowside. Yo-kai Watch Shadowside ended with 49 episodes on March 29, 2019 to be replace with 36 episodes of the 2019 remake also called Yo-Kai Watch .",
+            "f1": 0.193548387096526
+        },
+        {
+            "query": "Who wrote all i really want to do?",
+            "entropy": 0.9685146405319354,
+            "budget": 164,
+            "prediction": "Unknown",
+            "ground_truth": "\"All I Really Want to Do\" is a song written by Bob Dylan in 1964, and was covered by a couple of popular artists. Within a year of its release on \"Another Side of Bob Dylan\", it had also become one of Dylan's most familiar songs to pop and rock audiences, due to hit cover versions by Cher and the Byrds, both in 1965.",
+            "f1": 0.0
+        },
+        {
+            "query": "Who sings ain't nothing wrong with the radio?",
+            "entropy": 0.9475907275640684,
+            "budget": 327,
+            "prediction": "The song \"There Ain't Nothing Wrong with the Radio\" was sung by Derek Shepherd",
+            "ground_truth": "\"There Ain't Nothin' Wrong with the Radio\" is a country song by American country music artist Aaron Dupree Tippin. Aaron Tippin performed the song with Alvin and the Chipmunks on their 1992 album Chipmunks in Low Places with Simon, a member of the Chipmunks, attempting to correct the song's grammar by singing there isn\u2019t instead of there ain\u2019t but Tippin explains that the song is supposed to have grammatical errors because it is country.",
+            "f1": 0.1927710843370852
+        }
+    ],
+    "low_entropy_success": [
+        {
+            "query": "Benina international airport is in which country?",
+            "entropy": 0.5540656184548758,
+            "budget": 150,
+            "prediction": "Libya",
+            "ground_truth": "Libya",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "How old was Jimi Hendrix when he died?",
+            "entropy": 0.7457823074767197,
+            "budget": 159,
+            "prediction": "27",
+            "ground_truth": "27",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "Who was born earlier, Emma Bull or Virginia Woolf?",
+            "entropy": 0.7636072855935321,
+            "budget": 159,
+            "prediction": "Virginia Woolf",
+            "ground_truth": "Adeline Virginia Woolf",
+            "f1": 0.79999999999952
+        },
+        {
+            "query": "Who had the best singles ranking, Roberta Vinci or Jorge Lozano?",
+            "entropy": 0.7197112635404863,
+            "budget": 158,
+            "prediction": "Roberta Vinci",
+            "ground_truth": "Roberta Vinci",
+            "f1": 0.9999999999995
+        },
+        {
+            "query": "In what month is the annual documentary film festival, that is presented by the fortnightly published British journal of literary essays, held?",
+            "entropy": 0.6149452823199983,
+            "budget": 153,
+            "prediction": "March and April",
+            "ground_truth": "March and April",
+            "f1": 0.9999999999995
+        }
+    ],
+    "low_entropy_failure": [
+        {
+            "query": "Who was the first US-born winner of golf's British Open?",
+            "entropy": 0.7168224256362272,
+            "budget": 316,
+            "prediction": "Henman",
+            "ground_truth": "Walter Hagen",
+            "f1": 0.0
+        },
+        {
+            "query": "what is the corporate tax rate in great britain",
+            "entropy": 0.8803270195105815,
+            "budget": 162,
+            "prediction": "20",
+            "ground_truth": "a flat rate of 20%",
+            "f1": 0.3999999999996799
+        },
+        {
+            "query": "Which board game was published most recently, Pirate's Cove or Catan?",
+            "entropy": 0.6290958498444817,
+            "budget": 154,
+            "prediction": "unknown",
+            "ground_truth": "Pirate's Cove",
+            "f1": 0.0
+        },
+        {
+            "query": "Where did the descendants of the group of black Indians associated with the Seminole people settle?",
+            "entropy": 0.7830552294338915,
+            "budget": 160,
+            "prediction": "El Nacimiento",
+            "ground_truth": "Coahuila, Mexico",
+            "f1": 0.0
+        },
+        {
+            "query": "Andrew Jaspan was the co-founder of what not-for-profit media outlet?",
+            "entropy": 0.8506332930875267,
+            "budget": 324,
+            "prediction": "National Public Radio",
+            "ground_truth": "The Conversation",
+            "f1": 0.0
+        }
+    ],
+    "budget_over_allocation": [
+        {
+            "query": "In what city did the \"Prince of tenors\" star in a film based on an opera by Giacomo Puccini?",
+            "entropy": 0.5562477948781203,
+            "budget": 150,
+            "prediction": "Kaluga",
+            "ground_truth": "Rome",
+            "f1": 0.0
+        },
+        {
+            "query": "What is the name of the pirate in spongebob?",
+            "entropy": 0.9584420177535636,
+            "budget": 328,
+            "prediction": "Nathan Hastings",
+            "ground_truth": "In the American animated comedy television series SpongeBob SquarePants, the live-action pirate is known as Patchy the Pirate. His role is to serve as the president of the fictional \"SpongeBob\" fan club and host the series' special episodes. The 2015 film adaptation (spongebob 2) of the tv series, introduces a different pirate by the name of Burger Beard who steals the secret Krabby Patty formula for which SpongeBob and his friends must travel to the ocean's surface to confront him and retrieve the formula.",
+            "f1": 0.0
+        },
+        {
+            "query": "The Naismith Award is presented in which sport?",
+            "entropy": 0.8006556094628909,
+            "budget": 160,
+            "prediction": "basketball",
+            "ground_truth": "Basket ball",
+            "f1": 0.0
+        },
+        {
+            "query": "When does the second indiana jones movie take place?",
+            "entropy": 0.968439513378914,
+            "budget": 164,
+            "prediction": "The second Indiana Jones movie takes place during the Second Italo-Ethiopian War",
+            "ground_truth": "The first two Indiana Jones movies are Raiders of the Lost Ark (1981) which takes place in 1936, and Indiana Jones and the Temple of Doom (1984) which is set in 1935, a year before the previous movie's storyline.",
+            "f1": 0.2173913043474621
+        },
+        {
+            "query": "Art Garfunkel trained for which profession although he didn't qualify?",
+            "entropy": 0.8256571084471325,
+            "budget": 161,
+            "prediction": "singer",
+            "ground_truth": "Architect",
+            "f1": 0.0
+        }
+    ],
+    "budget_under_allocation": [
+        {
+            "query": "Are You Came Along and Our House (2018 Film) both from the same country?",
+            "entropy": 0.9756121037935276,
+            "budget": 164,
+            "prediction": "unknown",
+            "ground_truth": "yes",
+            "f1": 0.0
+        },
+        {
+            "query": "What is the place of birth of the director of film Ruang Talok 69?",
+            "entropy": 0.8803417520042625,
+            "budget": 162,
+            "prediction": "unknown",
+            "ground_truth": "Bangkok",
+            "f1": 0.0
+        },
+        {
+            "query": "Which film was released earlier, The Pervert'S Guide To Ideology or La Vida Alrededor?",
+            "entropy": 0.9779487741393504,
+            "budget": 164,
+            "prediction": "unknown",
+            "ground_truth": "La Vida Alrededor",
+            "f1": 0.0
+        },
+        {
+            "query": "What is the name for the adventure in \"Tunnels and Trolls\", a game designed by Ken St. Andre?",
+            "entropy": 0.341784782593926,
+            "budget": 138,
+            "prediction": "Ken St. Andre",
+            "ground_truth": "Arena of Khazan",
+            "f1": 0.0
+        },
+        {
+            "query": "Do both directors of films Bl\u00fccher (film) and The Good Old Soak have the same nationality?",
+            "entropy": 0.9724624359988258,
+            "budget": 164,
+            "prediction": "unknown",
+            "ground_truth": "no",
+            "f1": 0.0
+        }
+    ]
+}

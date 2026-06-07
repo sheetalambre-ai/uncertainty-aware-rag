@@ -1,0 +1,15 @@
+Uncertainty-Aware Budget Allocation (UABA) Methodology Summary
+
+1. Uncertainty Estimation
+UABA does not rely on generative LLM confidence. Instead, it computes a hybrid retrieval uncertainty proxy combining:
+- Normalized Retrieval Entropy: Measuring distribution ambiguity.
+- Retrieval Score Sharpness: Measuring top-k score concentration (z-score sigmoid).
+These are linearly fused via UABA_ENTROPY_WEIGHT and UABA_RETRIEVAL_CERTAINTY_WEIGHT.
+
+2. Adaptive Budgeting
+The budget expands log-linearly as a function of the hybrid retrieval uncertainty, bounded by BASE_BUDGET and UABA_MAX_BUDGET.
+
+3. Utility Optimization
+A submodular-inspired greedy allocation maximizes marginal utility over cost.
+Utility = Relevance + (alpha * Support) + (mu * Coverage) + (beta * Novelty)
+The selection terminates when marginal density drops below 0, or the adaptive budget is exhausted.

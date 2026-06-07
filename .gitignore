@@ -1,0 +1,29 @@
+# Virtual Environment
+ragenv/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.hypothesis/
+
+# Local Caches and Large Experimental Artifacts
+cache/
+checkpoints/
+results/
+embeddings/
+*.pkl
+*.log
+
+# Editor Settings
+.vscode/
+.idea/
+.gemini/
+.system_generated/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
