@@ -1,0 +1,2 @@
+scenario,families,any_after_holm,any_H1_H3,any_H4,single_test_H1,single_test_H2,single_test_H3,single_test_H4
+signals_equal,200,1.0,0.04,1.0,0.035,0.05625,0.04625,1.0

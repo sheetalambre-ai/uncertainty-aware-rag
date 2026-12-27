@@ -1,0 +1,5 @@
+model,dataset,n,cut_off,cut_off_pct,"right, complete","right, cut off","wrong, complete","wrong, cut off","refused, complete","refused, cut off",pct_of_wrong_cut_off,wrong_cut_off_with_gold,other_prompts_cut_off_pct,samples_cut_off_pct
+qwen,all,1200,47,3.9166666666666665,448,8,397,39,308,0,8.944954128440367,10,2.4814814814814814,
+qwen,boolq,400,0,0.0,203,0,73,0,124,0,0.0,0,0.0,
+qwen,hotpotqa,400,10,2.5,132,0,159,10,99,0,5.9171597633136095,4,1.8055555555555556,
+qwen,squad_v2,400,37,9.25,113,8,165,29,85,0,14.948453608247423,6,5.638888888888889,

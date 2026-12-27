@@ -1,0 +1,166 @@
+
+== auroc
+model population                    score    n  error_rate  auroc    lo    hi  boolq  hotpotqa  squad_v2
+ flan   answered                   nested 1069       0.405  0.669 0.640 0.698  0.639     0.685     0.681
+ flan   answered                   subset 1069       0.405  0.537 0.504 0.570  0.505     0.645     0.460
+ flan   answered                     perm 1069       0.405  0.594 0.570 0.619  0.541     0.633     0.607
+ flan   answered                   sample 1069       0.405  0.653 0.623 0.685  0.582     0.663     0.715
+ flan   answered           nested (exact) 1069       0.405  0.658 0.630 0.687  0.639     0.666     0.669
+ flan   answered           subset (exact) 1069       0.405  0.530 0.497 0.563  0.505     0.614     0.470
+ flan   answered             perm (exact) 1069       0.405  0.587 0.564 0.612  0.541     0.618     0.602
+ flan   answered           sample (exact) 1069       0.405  0.638 0.606 0.671  0.582     0.642     0.690
+ flan   answered       last step a4 vs a6 1069       0.405  0.574 0.553 0.595  0.536     0.600     0.586
+ flan   answered                token NLL 1069       0.405  0.695 0.664 0.726  0.685     0.693     0.707
+ flan   answered       NLI non-entailment 1069       0.405  0.651 0.615 0.685  0.607     0.583     0.763
+ flan   answered          LR single-depth 1069       0.405  0.733 0.704 0.763  0.669     0.725     0.805
+ flan   answered LR single-depth + nested 1069       0.405  0.753 0.723 0.781  0.699     0.751     0.809
+ flan   answered LR single-depth + subset 1069       0.405  0.732 0.702 0.761  0.667     0.726     0.802
+ flan   answered   LR single-depth + perm 1069       0.405  0.732 0.703 0.761  0.660     0.734     0.802
+ flan   answered LR single-depth + sample 1069       0.405  0.732 0.703 0.761  0.663     0.727     0.807
+ flan        all                   nested 1200       0.402  0.657 0.630 0.685  0.639     0.664     0.668
+ flan        all                   subset 1200       0.402  0.552 0.521 0.584  0.505     0.584     0.566
+ flan        all                     perm 1200       0.402  0.590 0.567 0.612  0.541     0.635     0.594
+ flan        all                   sample 1200       0.402  0.650 0.620 0.681  0.582     0.672     0.695
+ flan        all           nested (exact) 1200       0.402  0.648 0.620 0.675  0.639     0.642     0.662
+ flan        all           subset (exact) 1200       0.402  0.544 0.512 0.577  0.505     0.552     0.576
+ flan        all             perm (exact) 1200       0.402  0.584 0.561 0.607  0.541     0.620     0.592
+ flan        all           sample (exact) 1200       0.402  0.639 0.609 0.670  0.582     0.640     0.694
+ flan        all       last step a4 vs a6 1200       0.402  0.571 0.552 0.591  0.536     0.592     0.586
+ flan        all                token NLL 1200       0.402  0.680 0.650 0.710  0.685     0.743     0.613
+ flan        all       NLI non-entailment 1200       0.402  0.600 0.564 0.634  0.607     0.672     0.520
+ flan        all          LR single-depth 1200       0.402  0.709 0.677 0.740  0.664     0.734     0.728
+ flan        all LR single-depth + nested 1200       0.402  0.731 0.700 0.760  0.699     0.752     0.741
+ flan        all LR single-depth + subset 1200       0.402  0.709 0.678 0.739  0.660     0.740     0.725
+ flan        all   LR single-depth + perm 1200       0.402  0.710 0.678 0.741  0.657     0.743     0.730
+ flan        all LR single-depth + sample 1200       0.402  0.711 0.680 0.742  0.658     0.737     0.739
+ qwen   answered                   nested  892       0.489  0.699 0.665 0.732  0.641     0.736     0.720
+ qwen   answered                   subset  892       0.489  0.586 0.547 0.623  0.550     0.654     0.554
+ qwen   answered                     perm  892       0.489  0.642 0.607 0.678  0.564     0.716     0.645
+ qwen   answered                   sample  892       0.489  0.633 0.597 0.670  0.567     0.662     0.672
+ qwen   answered           nested (exact)  892       0.489  0.690 0.656 0.725  0.641     0.731     0.699
+ qwen   answered           subset (exact)  892       0.489  0.583 0.545 0.620  0.550     0.634     0.566
+ qwen   answered             perm (exact)  892       0.489  0.635 0.599 0.673  0.564     0.701     0.640
+ qwen   answered           sample (exact)  892       0.489  0.621 0.585 0.656  0.567     0.638     0.658
+ qwen   answered       last step a4 vs a6  892       0.489  0.606 0.579 0.633  0.542     0.655     0.620
+ qwen   answered                token NLL  892       0.489  0.611 0.571 0.653  0.553     0.673     0.608
+ qwen   answered       NLI non-entailment  892       0.489  0.662 0.625 0.701  0.596     0.645     0.745
+ qwen   answered          LR single-depth  892       0.489  0.708 0.671 0.745  0.639     0.725     0.759
+ qwen   answered LR single-depth + nested  892       0.489  0.747 0.714 0.780  0.692     0.762     0.788
+ qwen   answered LR single-depth + subset  892       0.489  0.715 0.679 0.751  0.645     0.739     0.760
+ qwen   answered   LR single-depth + perm  892       0.489  0.717 0.681 0.754  0.636     0.753     0.763
+ qwen   answered LR single-depth + sample  892       0.489  0.720 0.685 0.755  0.660     0.736     0.766
+ qwen        all                   nested 1200       0.568  0.638 0.608 0.665  0.567     0.623     0.723
+ qwen        all                   subset 1200       0.568  0.472 0.443 0.501  0.296     0.464     0.655
+ qwen        all                     perm 1200       0.568  0.611 0.581 0.641  0.530     0.642     0.661
+ qwen        all                   sample 1200       0.568  0.654 0.624 0.683  0.693     0.634     0.636
+ qwen        all           nested (exact) 1200       0.568  0.631 0.601 0.659  0.567     0.614     0.713
+ qwen        all           subset (exact) 1200       0.568  0.469 0.440 0.498  0.296     0.448     0.662
+ qwen        all             perm (exact) 1200       0.568  0.606 0.576 0.635  0.530     0.620     0.667
+ qwen        all           sample (exact) 1200       0.568  0.647 0.617 0.676  0.693     0.596     0.654
+ qwen        all       last step a4 vs a6 1200       0.568  0.578 0.558 0.600  0.514     0.601     0.619
+ qwen        all                token NLL 1200       0.568  0.606 0.570 0.640  0.548     0.743     0.527
+ qwen        all       NLI non-entailment 1200       0.568  0.717 0.686 0.748  0.850     0.776     0.524
+ qwen        all          LR single-depth 1200       0.568  0.768 0.738 0.797  0.848     0.787     0.668
+ qwen        all LR single-depth + nested 1200       0.568  0.780 0.751 0.809  0.846     0.798     0.697
+ qwen        all LR single-depth + subset 1200       0.568  0.769 0.739 0.799  0.845     0.791     0.672
+ qwen        all   LR single-depth + perm 1200       0.568  0.773 0.743 0.802  0.840     0.805     0.673
+ qwen        all LR single-depth + sample 1200       0.568  0.773 0.744 0.803  0.855     0.792     0.672
+
+== primary
+model population           contrast    n  diff     lo    hi     p  equivalent  p_holm       verdict
+ flan   answered H1 nested - subset 1069 0.132  0.090 0.172 0.001       False   0.008 nested better
+ flan   answered   H2 nested - perm 1069 0.075  0.045 0.107 0.001       False   0.008 nested better
+ flan   answered H3 nested - sample 1069 0.015 -0.022 0.053 0.408       False   0.408  inconclusive
+ flan   answered  H4 LR+nested - LR 1069 0.020  0.008 0.032 0.002        True   0.008 nested better
+ qwen   answered H1 nested - subset  892 0.113  0.069 0.158 0.001       False   0.008 nested better
+ qwen   answered   H2 nested - perm  892 0.057  0.016 0.096 0.007       False   0.014 nested better
+ qwen   answered H3 nested - sample  892 0.065  0.025 0.104 0.002       False   0.008 nested better
+ qwen   answered  H4 LR+nested - LR  892 0.040  0.018 0.060 0.001       False   0.008 nested better
+
+== secondary
+model population           contrast    n   diff     lo    hi     p  equivalent
+ flan   answered     LR+subset - LR 1069 -0.001 -0.003 0.001 0.149        True
+ flan   answered       LR+perm - LR 1069 -0.001 -0.007 0.005 0.700        True
+ flan   answered     LR+sample - LR 1069 -0.001 -0.007 0.006 0.807        True
+ flan        all H1 nested - subset 1200  0.105  0.068 0.142 0.001       False
+ flan        all   H2 nested - perm 1200  0.067  0.039 0.097 0.001       False
+ flan        all H3 nested - sample 1200  0.008 -0.027 0.043 0.671       False
+ flan        all  H4 LR+nested - LR 1200  0.022  0.009 0.035 0.001       False
+ flan        all     LR+subset - LR 1200 -0.000 -0.006 0.005 0.948        True
+ flan        all       LR+perm - LR 1200  0.001 -0.006 0.008 0.820        True
+ flan        all     LR+sample - LR 1200  0.002 -0.006 0.011 0.600        True
+ qwen   answered     LR+subset - LR  892  0.007 -0.001 0.015 0.080        True
+ qwen   answered       LR+perm - LR  892  0.009 -0.003 0.022 0.118        True
+ qwen   answered     LR+sample - LR  892  0.013  0.000 0.026 0.046        True
+ qwen        all H1 nested - subset 1200  0.166  0.129 0.204 0.001       False
+ qwen        all   H2 nested - perm 1200  0.026 -0.004 0.056 0.085       False
+ qwen        all H3 nested - sample 1200 -0.017 -0.049 0.015 0.302       False
+ qwen        all  H4 LR+nested - LR 1200  0.012  0.001 0.024 0.031        True
+ qwen        all     LR+subset - LR 1200  0.001 -0.001 0.004 0.299        True
+ qwen        all       LR+perm - LR 1200  0.005 -0.001 0.011 0.125        True
+ qwen        all     LR+sample - LR 1200  0.005 -0.002 0.013 0.193        True
+
+== change
+model  dataset                  group   n  answer_changed  repaired  damaged
+ flan    boolq gold arrives after k=1  45           0.267     0.089    0.178
+ flan hotpotqa gold arrives after k=1 150           0.467     0.187    0.027
+ flan squad_v2 gold arrives after k=1  17           0.647     0.353    0.059
+ flan    boolq  no new gold after k=1 355           0.135     0.059    0.076
+ flan hotpotqa  no new gold after k=1 250           0.408     0.044    0.044
+ flan squad_v2  no new gold after k=1 183           0.153     0.005    0.027
+ qwen    boolq gold arrives after k=1  45           0.289     0.111    0.000
+ qwen hotpotqa gold arrives after k=1 150           0.607     0.247    0.047
+ qwen squad_v2 gold arrives after k=1  17           0.706     0.294    0.000
+ qwen    boolq  no new gold after k=1 355           0.208     0.059    0.087
+ qwen hotpotqa  no new gold after k=1 250           0.460     0.040    0.072
+ qwen squad_v2  no new gold after k=1 183           0.388     0.044    0.148
+
+== policy
+model                         policy    f1   tokens  calls  mean_k  f1_boolq  f1_hotpotqa  f1_squad_v2
+ flan                      fixed k=1 0.575  209.410  1.000   1.000     0.760        0.342        0.622
+ flan                      fixed k=2 0.582  363.102  1.000   2.000     0.745        0.379        0.623
+ flan                      fixed k=4 0.584  671.889  1.000   4.000     0.730        0.387        0.636
+ flan                      fixed k=6 0.587  987.502  1.000   6.000     0.735        0.399        0.626
+ flan        oracle depth (one call) 0.660  247.782  1.000   1.248     0.840        0.463        0.678
+ flan TASR-style (repeat and margin) 0.588  797.555  2.301   2.602     0.750        0.379        0.636
+ flan                   gate tau=0.2 0.596 1606.059  3.099   4.465     0.758        0.399        0.632
+ flan                   gate tau=0.3 0.599 1167.722  2.460   3.392     0.765        0.399        0.633
+ flan                   gate tau=0.4 0.596  926.208  2.114   2.803     0.755        0.399        0.635
+ flan                   gate tau=0.5 0.601  701.381  1.798   2.260     0.762        0.404        0.635
+ flan                   gate tau=0.6 0.601  554.976  1.576   1.888     0.762        0.406        0.633
+ flan                   gate tau=0.7 0.598  410.263  1.360   1.523     0.762        0.402        0.629
+ flan      gate + trajectory tau=0.2 0.594 1585.467  3.074   4.415     0.752        0.399        0.631
+ flan      gate + trajectory tau=0.3 0.598 1148.940  2.437   3.345     0.768        0.395        0.631
+ flan      gate + trajectory tau=0.4 0.596  904.057  2.088   2.752     0.758        0.395        0.635
+ flan      gate + trajectory tau=0.5 0.599  715.901  1.812   2.288     0.758        0.401        0.638
+ flan      gate + trajectory tau=0.6 0.600  553.952  1.576   1.888     0.762        0.401        0.636
+ flan      gate + trajectory tau=0.7 0.599  428.445  1.382   1.567     0.765        0.402        0.631
+ qwen                      fixed k=1 0.449  232.401  1.000   1.000     0.520        0.261        0.565
+ qwen                      fixed k=2 0.428  379.541  1.000   2.000     0.455        0.308        0.521
+ qwen                      fixed k=4 0.433  673.886  1.000   4.000     0.482        0.325        0.491
+ qwen                      fixed k=6 0.427  975.724  1.000   6.000     0.507        0.322        0.453
+ qwen        oracle depth (one call) 0.561  284.319  1.000   1.352     0.595        0.424        0.665
+ qwen TASR-style (repeat and margin) 0.433  907.727  2.379   2.758     0.475        0.306        0.519
+ qwen                   gate tau=0.2 0.437 1884.933  3.488   5.133     0.525        0.324        0.462
+ qwen                   gate tau=0.3 0.449 1659.803  3.169   4.584     0.545        0.324        0.478
+ qwen                   gate tau=0.4 0.458 1459.391  2.889   4.097     0.560        0.333        0.483
+ qwen                   gate tau=0.5 0.472 1229.128  2.559   3.536     0.578        0.333        0.506
+ qwen                   gate tau=0.6 0.483  982.939  2.203   2.946     0.578        0.335        0.536
+ qwen                   gate tau=0.7 0.490  766.432  1.880   2.407     0.558        0.345        0.568
+ qwen      gate + trajectory tau=0.2 0.437 1881.465  3.482   5.122     0.525        0.322        0.465
+ qwen      gate + trajectory tau=0.3 0.450 1656.622  3.167   4.579     0.545        0.323        0.482
+ qwen      gate + trajectory tau=0.4 0.458 1466.834  2.898   4.115     0.555        0.334        0.485
+ qwen      gate + trajectory tau=0.5 0.472 1236.150  2.568   3.552     0.575        0.336        0.503
+ qwen      gate + trajectory tau=0.6 0.485  999.192  2.222   2.984     0.578        0.339        0.537
+ qwen      gate + trajectory tau=0.7 0.487  769.844  1.883   2.413     0.555        0.342        0.563
+
+== summary
+model  dataset    n  clusters  abstain  f1_k1  f1_k2  f1_k4  f1_k6  oracle  any_gold_k1  any_gold_k2  any_gold_k4  any_gold_k6  tok_nested  tok_subset  tok_perm  tok_sample  never_disagrees_nested  never_disagrees_subset  never_disagrees_perm  never_disagrees_sample
+ flan      all 1200       826    0.109  0.575  0.582  0.584  0.587   0.660        0.833        0.881        0.911        0.924    1244.402    1263.747  2962.505    2962.505                   0.675                   0.303                 0.796                   0.479
+ flan    boolq  400       391    0.000  0.760  0.745  0.730  0.735   0.840        0.845        0.910        0.942        0.958    1153.752    1165.285  2695.028    2695.028                   0.808                   0.448                 0.882                   0.565
+ flan hotpotqa  400       400    0.122  0.342  0.379  0.387  0.399   0.463        0.785        0.818        0.848        0.860    1097.300    1149.182  2648.625    2648.625                   0.490                   0.235                 0.688                   0.432
+ flan squad_v2  400        35    0.205  0.622  0.623  0.636  0.626   0.678        0.870        0.915        0.942        0.955    1482.152    1476.772  3543.862    3543.862                   0.728                   0.228                 0.818                   0.440
+ qwen      all 1200       826    0.257  0.449  0.428  0.433  0.427   0.561        0.833        0.881        0.911        0.924    1285.828    1304.745  2927.172    2927.172                   0.540                   0.297                 0.528                   0.433
+ qwen    boolq  400       391    0.310  0.520  0.455  0.482  0.507   0.595        0.845        0.910        0.942        0.958    1182.715    1194.298  2653.418    2653.418                   0.715                   0.398                 0.698                   0.590
+ qwen hotpotqa  400       400    0.248  0.261  0.308  0.325  0.322   0.424        0.785        0.818        0.848        0.860    1173.182    1221.768  2688.278    2688.278                   0.400                   0.275                 0.435                   0.370
+ qwen squad_v2  400        35    0.212  0.565  0.521  0.491  0.453   0.665        0.870        0.915        0.942        0.955    1501.585    1498.170  3439.822    3439.822                   0.505                   0.218                 0.450                   0.340
