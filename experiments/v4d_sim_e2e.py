@@ -19,7 +19,6 @@ import v4d_analyze as An
 import v4d_models as M
 import v4d_run as D
 import v4d_truncation as K
-from uncertainty_rag.controls import agreement
 
 ROOT = V.OUT / "e2e"
 TABLES = ROOT / "tables"

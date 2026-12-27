@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Dict
 
-import v4_run as R  # sets offline mode and sys.path
+import v4_run as R  # noqa: F401  (sets offline mode and sys.path)
 import v4c_run as C
 from uncertainty_rag.generator import SLMGenerator, build_prompt, finalize_prediction, length_aware_batches
 

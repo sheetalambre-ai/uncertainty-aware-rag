@@ -1,5 +1,5 @@
 """Fresh answers from raw inputs with v4's settings, own prompt text and own decoding loop; nothing from this project is imported."""
-import json,sys,torch,re,string,os
+import json,torch,re,string,os
 os.environ.update(HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
 from transformers import AutoTokenizer,AutoModelForCausalLM,AutoModelForSeq2SeqLM
 L=lambda p:[json.loads(x) for x in open(p,encoding="utf8")]

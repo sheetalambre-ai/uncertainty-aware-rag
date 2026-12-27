@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 import v4_analyze as A
-from uncertainty_rag.controls import agreement, auroc, cluster_bootstrap, qa_f1, stratified_auroc
+from uncertainty_rag.controls import agreement, cluster_bootstrap, qa_f1, stratified_auroc
 
 tag, B = sys.argv[1], 1000
 df = A.load(tag, "main")

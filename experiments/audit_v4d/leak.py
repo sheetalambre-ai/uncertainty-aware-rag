@@ -1,4 +1,4 @@
-import json,re,sys,collections,itertools
+import re,sys,collections
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 sys.path[:0]=["experiments","."]

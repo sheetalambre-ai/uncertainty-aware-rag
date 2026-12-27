@@ -84,7 +84,6 @@ class NLIGrounder:
         if self.config.offline:
             os.environ["TRANSFORMERS_OFFLINE"] = "1"
             os.environ["HF_HUB_OFFLINE"] = "1"
-        import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         load_target = self.model_name
@@ -319,7 +318,6 @@ class MiniCheckEvaluator:
         if self.config.offline:
             os.environ["TRANSFORMERS_OFFLINE"] = "1"
             os.environ["HF_HUB_OFFLINE"] = "1"
-        import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         load_target = self.model_name

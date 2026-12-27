@@ -1,7 +1,7 @@
-import sys,os,numpy as np,pandas as pd,warnings; warnings.filterwarnings("ignore")
+import sys,numpy as np,pandas as pd,warnings; warnings.filterwarnings("ignore")
 sys.path[:0]=["experiments","."]
 import v4_analyze as AN, v4c_analyze as Z, v4c_run as C
-from uncertainty_rag.controls import stratified_auroc as SA, auroc, agreement
+from uncertainty_rag.controls import stratified_auroc as SA
 from sklearn.metrics import roc_auc_score
 D={t:Z.load(t,C.STRONG) for t in ("flan","qwen")}; P=pd.read_csv("analysis/v4/main_primary.csv")
 for t,d in D.items():

@@ -3,7 +3,7 @@
 Writes analysis/v4/audit_saved_runs.csv. No model is loaded and no original file is modified.
 """
 from __future__ import annotations
-import glob, os, sys
+import glob, os
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 

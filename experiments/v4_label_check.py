@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 import v4_analyze as A
-from uncertainty_rag.controls import cluster_bootstrap, qa_f1, squad_normalize, stratified_auroc
+from uncertainty_rag.controls import cluster_bootstrap, squad_normalize, stratified_auroc
 
 RIGHT = """4 12 14 16 17 19 22 24 28 31 35 36 41 43 45 51 53 54 56 65 67 70 71 72 73 76 78 79 81 82 83 89 95 98 100 102 107
 109 113 117 118 119 121 125 128 130 135 136 140 145 146 148 152 155 159 161 164 167 168"""

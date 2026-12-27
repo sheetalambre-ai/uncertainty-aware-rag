@@ -2,7 +2,6 @@
 
   python experiments/v4d_sim_rule.py   -> analysis/v4d_checked/near_zero_rule.csv
 """
-import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import v4d_sim as V  # first: it limits threads

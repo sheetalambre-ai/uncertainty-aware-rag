@@ -1,8 +1,8 @@
-import os,sys,json,subprocess,shutil,random
+import os,sys,json,random
 from pathlib import Path
 S=Path(sys.argv[1])/"sb"; os.chdir(S); sys.path[:0]=[str(S/"experiments"),str(S)]
-import v4_run as R, v4d_run as D, v4_analyze as A, v4d_models as M
-import uncertainty_rag.generator as G, numpy as np, pandas as pd
+import v4_run as R, v4d_run as D, v4_analyze as A
+import uncertainty_rag.generator as G, numpy as np
 assert str(D.OUT).startswith(str(S))
 class Fake:                       # deterministic stand-in model: answers depend on the prompt only
     calls=0

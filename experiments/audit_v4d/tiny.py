@@ -1,5 +1,5 @@
 """Tiny random models of each NEW architecture: does the shared-prefill sampler equal generate(), past the sliding window?"""
-import sys,torch,types
+import sys,torch
 sys.path[:0]=["experiments","."]
 import v4d_models as M, v4c_run as C
 from types import SimpleNamespace as NS

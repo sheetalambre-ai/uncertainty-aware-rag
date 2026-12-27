@@ -1,6 +1,6 @@
-import sys,numpy as np,pandas as pd
+import sys,numpy as np
 sys.path[:0]=["experiments","."]
-import v4_analyze as AN,v4c_analyze as Z,v4c_run as C,v4_run as R
+import v4_analyze as AN,v4c_analyze as Z,v4c_run as C,v4_run as R  # noqa: F401
 from uncertainty_rag.controls import cluster_bootstrap,stratified_auroc as SA
 q={x["id"]:x for x in R.read_jsonl("results/v4/questions.jsonl")}; z={}
 for t in ("flan","qwen"):
