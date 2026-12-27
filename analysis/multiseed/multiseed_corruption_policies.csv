@@ -1,0 +1,4 @@
+tag,model_name,policy,abstain_rate_corrupt,halluc_rate_corrupt,early_futility_rate,slm_calls_corrupt,input_tok_corrupt
+flan_t5_s42,google/flan-t5-base,NCD-Gate,0.3333,0.6667,0.0,1.278,271.6
+flan_t5_s42,google/flan-t5-base,NCD-Gate-3Action,0.3333,0.6667,0.0556,1.278,271.6
+flan_t5_s42,google/flan-t5-base,NCD-Gate+ClusterCRC(0.20),0.5,0.5,0.0,1.278,271.6

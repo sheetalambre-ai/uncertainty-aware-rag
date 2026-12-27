@@ -1,356 +1,145 @@
-# ==========================================================
-# UABA PUBLICATION-GRADE PLOTTING
-# ==========================================================
-#
-# Uncertainty-Aware Utility Optimization
-# for Retrieval-Augmented LLM Systems
-#
-# FINAL VISUALIZATION SUITE
-#
-# ==========================================================
+"""Publication-quality plotting suite for NCD-Gate truly nested benchmarks."""
 
+from __future__ import annotations
+
+import argparse
 import os
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import seaborn as sns
-from scipy.stats import pearsonr, spearmanr
 
-from config import (
-    RESULTS_DIR,
-    PLOTS_DIR,
-    PLOT_DPI
-)
 
-# ==========================================================
-# SETUP & STYLING
-# ==========================================================
+def _style() -> None:
+    sns.set_theme(style="whitegrid", context="paper", font_scale=1.1)
+    plt.rcParams.update({"figure.dpi": 200, "savefig.dpi": 300, "savefig.bbox": "tight"})
 
-os.makedirs(PLOTS_DIR, exist_ok=True)
 
-def style_plot():
-    sns.set_theme(style="whitegrid", rc={"grid.alpha": 0.5})
-    plt.rcParams.update({
-        "font.size": 14,
-        "axes.titlesize": 16,
-        "axes.labelsize": 14,
-        "xtick.labelsize": 12,
-        "ytick.labelsize": 12,
-        "legend.fontsize": 12,
-        "figure.titlesize": 18,
-        "figure.dpi": PLOT_DPI,
-        "savefig.dpi": PLOT_DPI,
-        "savefig.bbox": "tight"
-    })
-
-# ==========================================================
-# HELPER FUNCTIONS
-# ==========================================================
-
-def savefig(name, fig=None):
-    if fig is None:
-        fig = plt.gcf()
-    
+def _save(fig: plt.Figure, plots_dir: str, name: str) -> None:
     fig.tight_layout()
-    png_path = os.path.join(PLOTS_DIR, f"{name}.png")
-    pdf_path = os.path.join(PLOTS_DIR, f"{name}.pdf")
-    
-    fig.savefig(png_path)
-    fig.savefig(pdf_path)
+    fig.savefig(os.path.join(plots_dir, f"{name}.png"))
+    fig.savefig(os.path.join(plots_dir, f"{name}.pdf"))
     plt.close(fig)
-    print(f"[Plotting] Saved: {name} (.png, .pdf)")
 
-def load_results():
-    path = os.path.join(RESULTS_DIR, "uaba_results.csv")
-    if not os.path.exists(path):
-        raise FileNotFoundError(f"Results not found: {path}")
-    df = pd.read_csv(path)
-    print(f"[Plotting] Loaded {len(df)} rows.")
-    return df
 
-def bootstrap_ci(values, n_boot=1000, ci=95):
-    vals = np.array(values)
-    vals = vals[~np.isnan(vals)]
-    if len(vals) < 2:
-        if len(vals) == 1:
-            return float(vals[0]), 0.0, 0.0
-        return 0.0, 0.0, 0.0
-    rng = np.random.default_rng(42)
-    samples = rng.choice(vals, size=(n_boot, len(vals)), replace=True)
-    means = np.mean(samples, axis=1)
-    lower = np.percentile(means, (100 - ci) / 2)
-    upper = np.percentile(means, 100 - (100 - ci) / 2)
-    mean = np.mean(vals)
-    return float(mean), float(mean - lower), float(upper - mean)
+def generate_nested_plots(
+    tag: str,
+    results_dir: str = "results",
+    analysis_dir: str = "analysis",
+    plots_dir: str = "plots",
+) -> None:
+    _style()
+    os.makedirs(plots_dir, exist_ok=True)
+    pol_path = os.path.join(results_dir, f"policies_test_{tag}.csv")
+    sum_path = os.path.join(analysis_dir, f"policy_summary_{tag}.csv")
+    cal_path = os.path.join(analysis_dir, f"calibration_ablation_{tag}.csv")
+    stab_path = os.path.join(analysis_dir, f"stability_diagnostics_{tag}.csv")
 
-def get_ci_errors(group, col):
-    means = []
-    err_low = []
-    err_high = []
-    keys = []
-    for k, sub in group:
-        m, l, h = bootstrap_ci(sub[col].values)
-        means.append(m)
-        err_low.append(l)
-        err_high.append(h)
-        keys.append(k)
-    return keys, np.array(means), np.vstack([err_low, err_high])
+    if os.path.exists(sum_path):
+        sdf = pd.read_csv(sum_path)
+        fig, ax = plt.subplots(figsize=(8.6, 5.2))
+        colors = {
+            "NCD-Gate": "#d62728",
+            "NCD-Gate-3Action": "#8c1515",
+            "AB-RAG-TF": "#ff7f0e",
+            "AB-RAG (Learned)": "#e377c2",
+            "Sufficient-Context-Gate": "#17becf",
+            "Axiomatic-UE Gate": "#bcbd22",
+            "Adaptive-k": "#2ca02c",
+            "Confidence-Only Gate": "#9467bd",
+            "TopK": "#1f77b4",
+            "UABA-Orig": "#7f7f7f",
+        }
+        for _, r in sdf.iterrows():
+            p = r["policy"]
+            c = colors.get(p, "#555555")
+            sz = 130 if p in ("NCD-Gate", "NCD-Gate-3Action") else (90 if p in colors else 50)
+            ax.scatter(r["input_tokens_total"], r["f1"], color=c, s=sz, alpha=0.92, zorder=4 if p.startswith("NCD-Gate") else 3)
+            if p in colors or p.startswith("Fixed-k"):
+                ax.annotate(p, (r["input_tokens_total"], r["f1"]), xytext=(5, 4), textcoords="offset points", fontsize=7.5)
+        ax.set_xlabel("Mean Cumulative Input Tokens (All Policy SLM Calls)")
+        ax.set_ylabel("Mean QA F1 Score")
+        ax.set_title(f"Quality–Cost Frontier ({tag})")
+        _save(fig, plots_dir, f"ncd_01_cost_frontier_{tag}")
 
-# ==========================================================
-# PLOTS
-# ==========================================================
+    if os.path.exists(cal_path):
+        cdf = pd.read_csv(cal_path)
+        sub = cdf[cdf["subset"] == "all_depths"].sort_values("auroc", ascending=True)
+        fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4))
+        sns.barplot(data=sub, y="model_name", x="auroc", ax=axes[0], color="#1f77b4")
+        axes[0].set_title(f"Error Detection AUROC ({tag})")
+        axes[0].set_xlabel("AUROC (higher is better)")
+        axes[0].set_ylabel("")
+        sns.barplot(data=sub, y="model_name", x="aurc", ax=axes[1], color="#d62728")
+        axes[1].set_title(f"Risk–Coverage AURC ({tag})")
+        axes[1].set_xlabel("AURC (lower is better)")
+        axes[1].set_ylabel("")
+        _save(fig, plots_dir, f"ncd_02_calibration_ablation_{tag}")
 
-# 1. METHOD RANKING HEATMAP
-def plot_method_ranking_heatmap(df):
-    metrics = ["f1", "em", "cue", "ugt", "ruae", "ecg", "compression_ratio"]
-    metrics = [m for m in metrics if m in df.columns]
-    if not metrics: return
-    
-    grouped = df.groupby("method")[metrics].mean(numeric_only=True)
-    # Normalize columns for heatmap colors
-    norm_df = (grouped - grouped.min()) / (grouped.max() - grouped.min() + 1e-12)
-    
-    fig, ax = plt.subplots(figsize=(10, 8))
-    sns.heatmap(norm_df, annot=grouped, cmap="YlGnBu", fmt=".3f", ax=ax, cbar_kws={'label': 'Normalized Score'})
-    ax.set_title("Method Ranking Heatmap")
-    ax.set_ylabel("Method")
-    ax.set_xlabel("Metric")
-    plt.xticks(rotation=45, ha='right')
-    savefig("01_method_ranking_heatmap", fig)
+    if os.path.exists(stab_path):
+        st = pd.read_csv(stab_path)
+        if "transition_slice" in st.columns:
+            st = st[st["transition_slice"] == "all_transitions"].copy()
+        if len(st):
+            fig, ax = plt.subplots(figsize=(7.6, 4.4))
+            x = np.arange(len(st))
+            w = 0.36
+            ax.bar(x - w / 2, st["mean_f1"], width=w, label="Mean F1", color="#2ca02c")
+            ax.bar(x + w / 2, st["error_rate"], width=w, label="Error Rate (F1<0.5)", color="#d62728")
+            ax.set_xticks(x)
+            ax.set_xticklabels([f"{r}\n(n={int(c)})" for r, c in zip(st["stability_regime"], st["count"])], fontsize=9)
+            ax.set_ylim(0.0, 1.05)
+            ax.set_title(f"4-Regime Cross-Depth Stability × Grounding Diagnostic ({tag})")
+            ax.legend(frameon=True)
+            _save(fig, plots_dir, f"ncd_03_stability_regimes_{tag}")
 
-# 2. PARETO FRONTIER VISUALIZATION
-def plot_pareto_frontier(df):
-    if "used_tokens" not in df.columns or "f1" not in df.columns: return
-    grouped = df.groupby("method")[["used_tokens", "f1"]].mean(numeric_only=True)
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    
-    for method, row in grouped.iterrows():
-        color = "red" if "UABA" in method else "blue"
-        ax.scatter(row["used_tokens"], row["f1"], c=color, s=150, alpha=0.8, label=method if "UABA" in method else "_nolegend_")
-        ax.annotate(method, (row["used_tokens"], row["f1"]), xytext=(7, 7), textcoords="offset points", fontsize=11)
-    
-    points = grouped.values
-    is_pareto = np.ones(points.shape[0], dtype=bool)
-    for i, c in enumerate(points):
-        dominated = False
-        for j, other in enumerate(points):
-            if i == j: continue
-            if other[0] <= c[0] and other[1] >= c[1] and (other[0] < c[0] or other[1] > c[1]):
-                dominated = True
-                break
-        is_pareto[i] = not dominated
-    
-    p_points = points[is_pareto]
-    p_points = p_points[p_points[:, 0].argsort()]
-    
-    ax.plot(p_points[:, 0], p_points[:, 1], "k--", alpha=0.6, linewidth=2, label="Pareto Frontier")
-    
-    ax.set_title("Pareto Frontier: Quality vs Tokens")
-    ax.set_xlabel("Average Used Tokens")
-    ax.set_ylabel("Average F1 Score")
-    
-    handles, labels = ax.get_legend_handles_labels()
-    by_label = dict(zip(labels, handles))
-    ax.legend(by_label.values(), by_label.keys(), loc="lower right")
-    savefig("02_pareto_frontier", fig)
+    if os.path.exists(pol_path):
+        pdf = pd.read_csv(pol_path)
+        keep = [p for p in ("Fixed-k1", "Fixed-k2", "Fixed-k4", "TopK", "UABA-Orig", "Adaptive-k", "Confidence-Only Gate", "AB-RAG-TF", "AB-RAG (Learned)", "Sufficient-Context-Gate", "Axiomatic-UE Gate", "NCD-Gate", "NCD-Gate-3Action") if p in pdf["policy"].unique()]
+        piv = pdf[pdf["policy"].isin(keep)].pivot_table(index="policy", columns="dataset", values="f1", aggfunc="mean")
+        fig, ax = plt.subplots(figsize=(8.2, 4.8))
+        sns.heatmap(piv, annot=True, fmt=".3f", cmap="YlGnBu", ax=ax, cbar_kws={"label": "Mean F1"})
+        ax.set_title(f"Per-Dataset F1 Comparison ({tag})")
+        ax.set_xlabel("Dataset")
+        ax.set_ylabel("Policy")
+        _save(fig, plots_dir, f"ncd_04_dataset_heatmap_{tag}")
 
-# 3. ENTROPY BIN PERFORMANCE
-def plot_entropy_bin_performance(df):
-    if "entropy" not in df.columns or "f1" not in df.columns: return
-    bins = [0, 0.33, 0.66, 1.0]
-    labels = ["Low", "Medium", "High"]
-    df["entropy_bin"] = pd.cut(df["entropy"], bins=bins, labels=labels, include_lowest=True)
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    
-    for method in sorted(df["method"].unique()):
-        sub = df[df["method"] == method]
-        grouped = sub.groupby("entropy_bin", observed=False)
-        keys, means, errs = get_ci_errors(grouped, "f1")
-        
-        ax.errorbar(keys, means, yerr=errs, marker='o', capsize=5, label=method, alpha=0.8, linewidth=2)
-    
-    ax.set_title("F1 Performance across Entropy Bins")
-    ax.set_xlabel("Retrieval Entropy (Uncertainty)")
-    ax.set_ylabel("Average F1 Score")
-    ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
-    savefig("03_entropy_bin_performance", fig)
+    crc_path = os.path.join(analysis_dir, f"crc_audit_{tag}.csv")
+    if os.path.exists(crc_path):
+        crc_df = pd.read_csv(crc_path)
+        if len(crc_df):
+            fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.3))
+            for mode, grp in crc_df.groupby("mode"):
+                g = grp.sort_values("alpha")
+                axes[0].plot(g["alpha"], g["empirical_marginal_risk"], marker="o", label=f"{mode} marginal risk")
+                axes[0].plot(g["alpha"], g["conditional_selective_risk"], marker="s", linestyle="--", label=f"{mode} cond. risk")
+                axes[1].plot(g["alpha"], g["crc_accept_rate"], marker="o", label=f"{mode} CRC accept rate")
+                axes[1].plot(g["alpha"], g["overall_f1"], marker="^", linestyle=":", label=f"{mode} overall F1")
+            max_a = max(0.35, float(crc_df["alpha"].max()) + 0.05)
+            axes[0].plot([0, max_a], [0, max_a], "k:", label="Target y = alpha")
+            axes[0].set_xlabel("Target Risk Bound alpha")
+            axes[0].set_ylabel("Empirical Risk")
+            axes[0].set_title(f"CRC Guarantee Audit ({tag})")
+            axes[0].legend(fontsize=7.5)
+            axes[1].set_xlabel("Target Risk Bound alpha")
+            axes[1].set_ylabel("Rate / Score")
+            axes[1].set_title(f"CRC Accept Rate vs Overall F1 ({tag})")
+            axes[1].legend(fontsize=7.5)
+            _save(fig, plots_dir, f"ncd_05_crc_risk_coverage_{tag}")
 
-# 4. TOKEN EFFICIENCY TRADEOFF
-def plot_token_efficiency_tradeoff(df):
-    if not {"used_tokens", "f1", "cue"}.issubset(df.columns): return
-    grouped = df.groupby("method")[["used_tokens", "f1", "cue"]].mean(numeric_only=True)
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    scatter = ax.scatter(grouped["used_tokens"], grouped["f1"], s=grouped["cue"] * 50, alpha=0.7, c=range(len(grouped)), cmap="viridis")
-    
-    for method, row in grouped.iterrows():
-        ax.annotate(method, (row["used_tokens"], row["f1"]), xytext=(7, 7), textcoords="offset points", fontsize=11)
-        
-    ax.set_title("Token Efficiency Tradeoff (Size = CUE)")
-    ax.set_xlabel("Average Used Tokens")
-    ax.set_ylabel("Average F1 Score")
-    savefig("04_token_efficiency_tradeoff", fig)
+    print(f"[Plotting] Saved NCD-Gate plots for tag={tag} under {plots_dir}/")
 
-# 5. BUDGET UTILIZATION HISTOGRAM
-def plot_budget_utilization_histogram(df):
-    if "adaptive_budget" not in df.columns or "base_budget" not in df.columns: return
-    
-    uaba_df = df[df["method"] == "UABA"].copy()
-    if len(uaba_df) == 0: return
-    
-    uaba_df["budget_ratio"] = uaba_df["adaptive_budget"] / np.maximum(uaba_df["base_budget"], 1)
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    sns.histplot(uaba_df["budget_ratio"], bins=30, kde=True, ax=ax, color="purple")
-    ax.axvline(1.0, color="red", linestyle="--", linewidth=2, label="Base Budget Limit (1.0)")
-    ax.set_title("UABA Adaptive Budget Utilization Distribution")
-    ax.set_xlabel("Ratio (Adaptive Budget / Base Budget)")
-    ax.set_ylabel("Frequency")
-    ax.legend()
-    savefig("05_budget_utilization_histogram", fig)
 
-# 6. RETRIEVAL UNCERTAINTY ANALYSIS
-def plot_retrieval_uncertainty_analysis(df):
-    if "entropy" not in df.columns: return
-    uaba_df = df[df["method"] == "UABA"]
-    if len(uaba_df) == 0: return
-    
-    targets = ["f1", "adaptive_budget", "coverage"]
-    targets = [t for t in targets if t in df.columns]
-    if not targets: return
-    
-    fig, axes = plt.subplots(1, len(targets), figsize=(6 * len(targets), 5))
-    if len(targets) == 1: axes = [axes]
-    
-    for i, t in enumerate(targets):
-        x = uaba_df["entropy"].values
-        y = uaba_df[t].values
-        valid = ~np.isnan(x) & ~np.isnan(y)
-        if not np.any(valid): continue
-        x, y = x[valid], y[valid]
-        
-        sns.regplot(x=x, y=y, ax=axes[i], scatter_kws={'alpha':0.3}, line_kws={'color': 'red'})
-        axes[i].set_xlabel("Retrieval Entropy")
-        axes[i].set_ylabel(t.capitalize())
-        
-        if len(x) > 1 and np.std(x) > 1e-12 and np.std(y) > 1e-12:
-            pear, p_pear = pearsonr(x, y)
-            spear, p_spear = spearmanr(x, y)
-            axes[i].set_title(f"Entropy vs {t}\nPearson: {pear:.3f} | Spearman: {spear:.3f}")
-        else:
-            axes[i].set_title(f"Entropy vs {t}")
-            
-    savefig("06_retrieval_uncertainty_analysis", fig)
+def main() -> None:
+    p = argparse.ArgumentParser(description="Generate NCD-Gate publication plots")
+    p.add_argument("--tag", type=str, default="flan_t5_portion")
+    p.add_argument("--results-dir", type=str, default="results")
+    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--plots-dir", type=str, default="plots")
+    args = p.parse_args()
+    generate_nested_plots(args.tag, args.results_dir, args.analysis_dir, args.plots_dir)
 
-# 7. METHOD STABILITY PLOT
-def plot_method_stability(df):
-    if "seed" not in df.columns or "f1" not in df.columns: return
-    
-    if "id" in df.columns and "dataset" in df.columns:
-        std_df = df.groupby(["method", "dataset", "id"])["f1"].std().reset_index()
-        mean_std = std_df.groupby("method")["f1"].mean().sort_values()
-    else:
-        mean_std = df.groupby("method")["f1"].std().sort_values()
-        
-    fig, ax = plt.subplots(figsize=(10, 6))
-    mean_std.plot(kind="bar", ax=ax, color="teal", alpha=0.8)
-    ax.set_title("Method Stability (Lower Variance is Better)")
-    ax.set_xlabel("Method")
-    ax.set_ylabel("Average Std Dev of F1 across Seeds")
-    plt.xticks(rotation=45, ha='right')
-    savefig("07_method_stability", fig)
-
-# 8. ABLATION IMPACT CHART
-def plot_ablation_impact(df):
-    if "f1" not in df.columns: return
-    grouped = df.groupby("method")["f1"].mean()
-    
-    if "UABA" not in grouped: return
-    base_f1 = grouped["UABA"]
-    
-    ablations = [m for m in grouped.index if m.startswith("UABA-")]
-    if not ablations: return
-    
-    deltas = {m: grouped[m] - base_f1 for m in ablations}
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    colors = ["#d62728" if d < 0 else "#2ca02c" for d in deltas.values()]
-    ax.bar(deltas.keys(), deltas.values(), color=colors, alpha=0.8)
-    ax.axhline(0, color="black", linestyle="-", linewidth=2)
-    ax.set_title("Ablation Impact (Delta from full UABA)")
-    ax.set_xlabel("Ablation Variant")
-    ax.set_ylabel("F1 Delta")
-    plt.xticks(rotation=45, ha='right')
-    
-    for i, v in enumerate(deltas.values()):
-        ax.text(i, v + (0.005 if v >= 0 else -0.015), f"{v:.3f}", ha='center', va='bottom' if v >= 0 else 'top', fontsize=12)
-        
-    savefig("08_ablation_impact", fig)
-
-# 9. DATASET GENERALIZATION
-def plot_dataset_generalization(df):
-    if "dataset" not in df.columns or "f1" not in df.columns: return
-    
-    grouped = df.groupby(["dataset", "method"])["f1"].mean().unstack("method")
-    
-    fig, ax = plt.subplots(figsize=(12, 6))
-    grouped.plot(kind="bar", ax=ax, width=0.8, alpha=0.85)
-    ax.set_title("Dataset Generalization (F1 Score)")
-    ax.set_xlabel("Dataset")
-    ax.set_ylabel("Average F1 Score")
-    plt.xticks(rotation=0)
-    ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left')
-    savefig("09_dataset_generalization", fig)
-
-# 10. CALIBRATION / CONFIDENCE PLOT
-def plot_calibration_confidence(df):
-    if "entropy" not in df.columns or "em" not in df.columns: return
-    bins = [0, 0.2, 0.4, 0.6, 0.8, 1.0]
-    labels = ["0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
-    df["entropy_bin_fine"] = pd.cut(df["entropy"], bins=bins, labels=labels, include_lowest=True)
-    
-    uaba_df = df[df["method"] == "UABA"]
-    if len(uaba_df) == 0: return
-    
-    grouped = uaba_df.groupby("entropy_bin_fine", observed=False)
-    keys, means, errs = get_ci_errors(grouped, "em")
-    
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.errorbar(keys, means, yerr=errs, marker='s', capsize=5, color="darkorange", linewidth=2, markersize=8)
-    ax.set_title("Calibration: Entropy vs Exact Match (UABA)")
-    ax.set_xlabel("Entropy Bin (Uncertainty)")
-    ax.set_ylabel("Exact Match Probability")
-    savefig("10_calibration_confidence", fig)
-
-# ==========================================================
-# MAIN
-# ==========================================================
-
-def run_plots():
-    print("\n========== UABA PUBLICATION PLOTTING ==========\n")
-    
-    style_plot()
-    
-    try:
-        df = load_results()
-    except Exception as e:
-        print(f"Error loading results: {e}")
-        return
-
-    plot_method_ranking_heatmap(df)
-    plot_pareto_frontier(df)
-    plot_entropy_bin_performance(df)
-    plot_token_efficiency_tradeoff(df)
-    plot_budget_utilization_histogram(df)
-    plot_retrieval_uncertainty_analysis(df)
-    plot_method_stability(df)
-    plot_ablation_impact(df)
-    plot_dataset_generalization(df)
-    plot_calibration_confidence(df)
-    
-    print("\n========== PLOTTING COMPLETE ==========\n")
 
 if __name__ == "__main__":
-    run_plots()
+    main()

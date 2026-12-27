@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uncertainty-aware-rag"
+version = "0.2.0"
+description = "DC-UABA: Decomposed Conformal Uncertainty-Aware Budget Allocation for Retrieval-Augmented Generation"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.41.0,<5.0.0",
+    "sentence-transformers>=3.0.0",
+    "datasets>=2.19.0",
+    "huggingface-hub>=0.23.0",
+    "numpy>=1.26.0,<2.0.0",
+    "pandas>=2.2.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.4.0",
+    "rank-bm25>=0.2.2",
+    "rapidfuzz>=3.0.0",
+    "lightgbm>=4.0.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["uncertainty_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"

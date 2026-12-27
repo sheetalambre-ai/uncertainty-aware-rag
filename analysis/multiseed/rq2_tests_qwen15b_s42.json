@@ -1,0 +1,50 @@
+{
+  "first_transition_fisher": {
+    "error": {
+      "n_su": 1,
+      "n_sg": 12,
+      "rate_su": 1.0,
+      "rate_sg": 0.16666666666666666,
+      "diff_su_minus_sg": 0.8333333333333334,
+      "odds_ratio": null,
+      "p_fisher": 0.23076923076923078
+    },
+    "unanswerable": {
+      "n_su": 1,
+      "n_sg": 12,
+      "rate_su": 0.0,
+      "rate_sg": 0.08333333333333333,
+      "diff_su_minus_sg": -0.08333333333333333,
+      "odds_ratio": 0.0,
+      "p_fisher": 1.0
+    },
+    "hallucinated": {
+      "n_su": 1,
+      "n_sg": 12,
+      "rate_su": 0.0,
+      "rate_sg": 0.08333333333333333,
+      "diff_su_minus_sg": -0.08333333333333333,
+      "odds_ratio": 0.0,
+      "p_fisher": 1.0
+    }
+  },
+  "all_transitions_cluster_perm": {
+    "error": {
+      "n_clusters_su": 1,
+      "n_clusters_sg": 14,
+      "p_perm": NaN
+    },
+    "unanswerable": {
+      "n_clusters_su": 1,
+      "n_clusters_sg": 14,
+      "p_perm": NaN
+    },
+    "hallucinated": {
+      "n_clusters_su": 1,
+      "n_clusters_sg": 14,
+      "p_perm": NaN
+    }
+  },
+  "nli_false_neg_rate_stable_ungrounded_all": 0.0,
+  "nli_false_neg_rate_stable_ungrounded_first": 0.0
+}

@@ -1,0 +1,4 @@
+# Protocol and script hashes were taken on LF files, so never convert line endings on checkout.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

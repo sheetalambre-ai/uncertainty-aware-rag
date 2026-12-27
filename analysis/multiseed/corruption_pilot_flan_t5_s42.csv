@@ -1,0 +1,7 @@
+tag,model_name,risk_model,n_questions,mean_risk_clean,mean_risk_corrupt,risk_shift,corruption_detect_auroc
+flan_t5_s42,google/flan-t5-base,Confidence-Only,18,0.1847,0.2684,0.0837,0.6595
+flan_t5_s42,google/flan-t5-base,AB-RAG-TF,18,0.2306,0.6214,0.3907,0.9297
+flan_t5_s42,google/flan-t5-base,Axiomatic-UE,18,0.2128,0.6475,0.4347,0.9055
+flan_t5_s42,google/flan-t5-base,AB-RAG (Learned),18,0.517,0.4787,-0.0383,0.2671
+flan_t5_s42,google/flan-t5-base,Sufficient-Context-Gate,18,0.5126,0.4842,-0.0284,0.3052
+flan_t5_s42,google/flan-t5-base,NCD-Gate,18,0.5049,0.4128,-0.0921,0.332
