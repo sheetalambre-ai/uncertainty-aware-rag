@@ -1,0 +1,3 @@
+model,lo90,hi90,smallest_margin,holds_0.01,holds_0.015,holds_0.02,holds_0.025,holds_0.03,holds_0.05
+flan,-0.0041290394607788,0.0194794126456759,0.0194794126456759,False,False,True,True,True,True
+qwen,-0.0100500836284228,0.0176095578209861,0.0176095578209861,False,False,True,True,True,True

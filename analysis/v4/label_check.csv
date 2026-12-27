@@ -1,0 +1,5 @@
+model,f1_label,sampled,stratum,right,borderline,wrong,still_error_relaxed,right_but_error_relaxed,wrong_but_ok_relaxed
+flan,correct,25,342,23,0,2,0,0,2
+flan,error,60,208,5,5,50,57,3,0
+qwen,correct,25,253,23,1,1,0,0,1
+qwen,error,60,226,8,5,47,52,1,0

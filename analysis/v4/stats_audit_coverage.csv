@@ -1,0 +1,3 @@
+cluster_effect,reps,false_positive_rate,nominal
+0.0,300,0.06,0.05
+0.5,300,0.04,0.05
