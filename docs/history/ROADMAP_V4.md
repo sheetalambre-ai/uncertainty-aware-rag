@@ -22,7 +22,7 @@ Title, statistics audit, margin sensitivity, reference check, pinned environment
 2. **Needs outside compute:** a 7-8B model. Main remaining weakness.
 3. Optional: a larger confirmation of C2 on questions never drawn (about 650 answered for Qwen, 2,000 for flan-t5, more with Holm).
 4. Read cited papers in full, particularly the second half of Julka and the appendices of Perez-Beltrachini and Lapata.
-5. Decide whether to release `results/` (contains CC BY-SA dataset text; see `DATA_AND_MODEL_LICENSES.md`). It exists only on this computer.
+5. Decide whether to release `results/` (contains CC BY-SA dataset text; see `DATA_AND_MODELS.md`). It exists only on this computer.
 6. Check whether your arXiv account needs an endorsement for cs.CL.
 
 ## Reproduce

@@ -21,9 +21,9 @@ PILOT_DATASETS = ("squad_v2", "hotpot_qa", "google___boolq")
 
 def pytest_collection_modifyitems(items):
     """The pilot's loader tests read the real datasets, offline. They are skipped where those are not downloaded."""
-    from datasets import config
-
-    if all((Path(config.HF_DATASETS_CACHE) / n).is_dir() for n in PILOT_DATASETS):
+    home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+    cache = Path(os.environ.get("HF_DATASETS_CACHE", home / "datasets"))
+    if all((cache / n).is_dir() for n in PILOT_DATASETS):
         return
     for item in items:
         if item.get_closest_marker("needs_datasets"):

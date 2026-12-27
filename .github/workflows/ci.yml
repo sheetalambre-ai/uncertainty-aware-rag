@@ -14,8 +14,8 @@ jobs:
       matrix:
         python: ["3.10", "3.12"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -23,6 +23,13 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e ".[dev,study,pilot]"
       - run: ruff check .
-      - run: python -m pytest
+      - name: Tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest 2>&1 | tee pytest.log
+      - name: Show the end of a failed test log on the summary page
+        if: failure()
+        run: test ! -f pytest.log || python -c "print('::error title=Tests::' + '%0A'.join(open('pytest.log').read().splitlines()[-40:]))"
       - name: Recompute the headline results from the released scores
         run: python experiments/reproduce_headline.py

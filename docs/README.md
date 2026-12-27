@@ -6,7 +6,7 @@
 | [STATS_VALIDATION_REPORT.md](STATS_VALIDATION_REPORT.md) | The interval correction, tested on simulated data |
 | [AUDIT_V4.md](AUDIT_V4.md) | What was wrong with the pilot and how the current study differs |
 | [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) | Dated log of runs, failures and decisions |
-| [DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md) | Licences of every model and dataset |
+| [DATA_AND_MODELS.md](DATA_AND_MODELS.md) | Licences of every model and dataset |
 
 `history/` holds earlier audits, pilot reports and plans, unedited apart from links. They use the file layout of their time:
 

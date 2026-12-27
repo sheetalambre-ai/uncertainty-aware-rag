@@ -139,4 +139,4 @@ I found no earlier work with this set of matched controls, but the search was sh
 
 ## Licence
 
-Code: [MIT](LICENSE). Question identifiers and scores derive from CC BY-SA datasets: see [data/README.md](data/README.md) and [docs/DATA_AND_MODEL_LICENSES.md](docs/DATA_AND_MODEL_LICENSES.md).
+Code: [MIT](LICENSE). Question identifiers and scores derive from CC BY-SA datasets: see [data/README.md](data/README.md) and [docs/DATA_AND_MODELS.md](docs/DATA_AND_MODELS.md).

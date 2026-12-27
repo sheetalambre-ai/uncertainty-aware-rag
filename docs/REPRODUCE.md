@@ -57,4 +57,4 @@ Paper: in `paper/v4`, run `pdflatex main`, `bibtex main`, then `pdflatex main` t
 
 ## 5. Not included
 `results/` is git-ignored. It contains dataset text (SQuAD, BoolQ and HotpotQA are CC BY-SA), so check
-[DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md) before publishing it. Without it, section 2 must be rerun.
+[DATA_AND_MODELS.md](DATA_AND_MODELS.md) before publishing it. Without it, section 2 must be rerun.
