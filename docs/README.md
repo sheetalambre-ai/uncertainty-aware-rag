@@ -14,5 +14,5 @@
 |---|---|
 | Scripts in the main folder, such as `run_nested_benchmark.py` | `legacy/pilot/` |
 | `uncertainty_rag/{calibration,data_pipeline,nested,policies,selectors}.py` | `uncertainty_rag/pilot/` |
-| `analysis/multiseed`, `analysis/pilot_v2`, other files in `analysis/` | `legacy/pilot/analysis/`, `legacy/prototype/analysis/` |
+| `analysis/multiseed`, `analysis/pilot_v2`, other files in `analysis/` | Pilot: Git history, `4b5c08e:legacy/pilot/analysis`. Prototype: `legacy/prototype/analysis/` |
 | `archive/`, `paper/`, `results/` | Not published: old snapshots, a paper draft, and raw answers that contain dataset text |

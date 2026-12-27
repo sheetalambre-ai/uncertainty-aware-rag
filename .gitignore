@@ -27,3 +27,7 @@ embeddings/
 *.njsproj
 *.sln
 *.swp
+
+# Outputs of the superseded pilot scripts
+/legacy/pilot/analysis/
+/legacy/pilot/plots/

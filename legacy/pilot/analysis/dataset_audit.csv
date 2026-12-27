@@ -1,5 +1,0 @@
-dataset,n_examples,n_groups,n_answerable,n_unanswerable,n_evidence_sufficient,empty_passages,unans_with_supporting,mean_passages,mean_passage_words,answer_in_supporting_rate,source,license
-boolq,6,6,6,0,6,0,0,12.0,104.1,,google/boolq (validation),CC BY-SA 3.0
-hotpotqa_fullwiki,6,6,6,0,2,0,0,10.0,102.3,,"hotpot_qa fullwiki (validation, stratified 0/1/2 supporting facts)",CC BY-SA 4.0
-hotpotqa_multihop,6,6,6,0,6,0,0,10.0,85.3,1.0,"hotpot_qa fullwiki (train, 2/2 supporting facts in context)",CC BY-SA 4.0
-squad_v2,6,6,3,3,3,0,0,12.0,134.8,1.0,rajpurkar/squad_v2 (validation),CC BY-SA 4.0

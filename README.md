@@ -15,7 +15,7 @@ to trust it. This project tests that idea against proper controls on 1,800 quest
 
 > **Correction.** The first version of this repository (June 2026) claimed a "statistically significant 15.55% F1 improvement" for a method called UABA.
 > That claim is withdrawn: an audit found data leakage and evaluation faults behind it ([audit](docs/history/RESEARCH_AUDIT.md)). A second pilot was
-> also set aside because its main test was confounded ([why](docs/AUDIT_V4.md)). The old code and results are kept in [`legacy/`](legacy/README.md).
+> also set aside because its main test was confounded ([why](docs/AUDIT_V4.md)). The old code is kept in [`legacy/`](legacy/README.md).
 
 ## Try it
 
