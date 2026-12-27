@@ -11,6 +11,7 @@ One row per question and model: 1,200 main and 600 confirmation questions, two m
 | `f1_1`, `f1_6`, `error` | Token F1 with 1 and 6 passages; `error` is `f1_6 < 0.5` |
 | `dis_nested`, `dis_subset`, `dis_perm`, `dis_sample` | One minus mean agreement between the six-passage answer and three alternatives |
 | `dis_top1` | The same for the top-passage answer alone |
+| `dis_other` | The same for the other model's six-passage answer |
 | `gen_*_6` | Token probability statistics of the six-passage answer |
 | `nli_*_6` | Entailment and contradiction between passages and answer |
 | `rr_*` | Reranker scores |

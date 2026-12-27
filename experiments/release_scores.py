@@ -13,7 +13,7 @@ import v4_analyze as A
 from uncertainty_rag.controls import agreement
 
 KEEP = ["model", "split", "dataset", "id", "cluster", "answerable", "abstain", "fold", "f1_1", "f1_6", "error",
-        *(f"dis_{s}" for s in A.SIGNALS), "dis_top1", *A.single_depth(6)]
+        *(f"dis_{s}" for s in A.SIGNALS), "dis_top1", "dis_other", *A.single_depth(6)]
 
 parts = []
 for tag in ("flan", "qwen"):
@@ -26,6 +26,9 @@ for tag in ("flan", "qwen"):
             d.loc[answered.index[te], "fold"] = f
         parts.append(d)
 df = pd.concat(parts, ignore_index=True)
+answers = {(m, i): a for m, i, a in zip(df.model, df.id, df.answer)}
+other = {"flan": "qwen", "qwen": "flan"}
+df["dis_other"] = [1 - agreement(a, answers[other[m], i]) for m, i, a in zip(df.model, df.id, df.answer)]
 df["cluster"] = np.unique(df.cluster.to_numpy(str), return_inverse=True)[1]
 path = A.ROOT / "data" / "v4_scores.csv"
 path.parent.mkdir(exist_ok=True)

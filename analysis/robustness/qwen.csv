@@ -1,0 +1,48 @@
+model,check,name,n,value,lo,hi
+qwen,"1 signal alone, AUROC","depths 1, 2, 4",1340,0.698739697367292,0.6703161113605047,0.7270404168084026
+qwen,"1 signal alone, AUROC",top passage,1340,0.6754405241090823,0.6495865956794318,0.7016978109005084
+qwen,"1 signal alone, AUROC",other model,1340,0.7407188789086536,0.7144218116206419,0.766230475776947
+qwen,"1 signal alone, AUROC",3 samples,1340,0.6265672094578644,0.5966229575311017,0.6564427752444993
+qwen,"1 signal alone, difference",other model - top passage,1340,0.06527835479957134,0.033558572713036416,0.09760744986314707
+qwen,"1 signal alone, difference","other model - depths 1, 2, 4",1340,0.0419791815413616,0.010894592343742125,0.07460332180392856
+qwen,"2 boolq, AUROC","depths 1, 2, 4",407,0.6580841121495327,0.6034095310876539,0.7119901996152918
+qwen,"2 boolq, AUROC",top passage,407,0.6626323987538941,0.6134782188883464,0.7147154046827501
+qwen,"2 boolq, AUROC",other model,407,0.6272429906542056,0.5795939352978641,0.6759830410850163
+qwen,"2 boolq, AUROC",3 samples,407,0.5635514018691589,0.5135467653431042,0.6165299681942098
+qwen,"2 hotpotqa, AUROC","depths 1, 2, 4",456,0.7277338796215004,0.6803564235492653,0.7717065115500502
+qwen,"2 hotpotqa, AUROC",top passage,456,0.666354501999805,0.618628533396436,0.7120529304699543
+qwen,"2 hotpotqa, AUROC",other model,456,0.7622866061847625,0.7194296242049519,0.8029750136446385
+qwen,"2 hotpotqa, AUROC",3 samples,456,0.6419373719637108,0.5925288660223859,0.6915817945212764
+qwen,"2 squad_v2, AUROC","depths 1, 2, 4",477,0.7104011003308427,0.6572965296110773,0.7600949119292483
+qwen,"2 squad_v2, AUROC",top passage,477,0.6973346715735474,0.649250341456795,0.741884136908833
+qwen,"2 squad_v2, AUROC",other model,477,0.832627039886993,0.7888595730795313,0.8729237173322343
+qwen,"2 squad_v2, AUROC",3 samples,477,0.6742128545407234,0.6156188419161078,0.7218200253278693
+qwen,"1 combined, difference in AUROC",+ other model vs single-depth,892,0.06405118495860851,0.03236663904889225,0.09573573086832476
+qwen,"1 combined, difference in AUROC",+ other model vs + top passage,892,0.02270271166740001,-0.01241837678363622,0.05782380011843624
+qwen,"1 combined, difference in AUROC",+ top passage + other model vs + top passage,892,0.04721111388930055,0.021343448706485357,0.07307877907211574
+qwen,"1 combined, difference in AUROC",+ top passage + other model vs + other model,892,0.024508402221900538,0.004977201274153242,0.044039603169647834
+qwen,"3 unused questions, observed error rate",all answers,448,0.49107142857142855,,
+qwen,"3 unused questions, mean predicted risk",single-depth,448,0.4952611793585403,,
+qwen,"3 unused questions, Brier score",single-depth,448,0.200714780994767,0.18129713664012154,0.2198500097840315
+qwen,"3 unused questions, calibration error",single-depth,448,0.06826309344068193,,
+qwen,"4 unused questions, error rate keeping the safest 50%",single-depth,448,0.29464285714285715,,
+qwen,"3 unused questions, mean predicted risk",+ top passage,448,0.4929878662093702,,
+qwen,"3 unused questions, Brier score",+ top passage,448,0.18811903505493846,0.16783152460723894,0.20871013270367492
+qwen,"3 unused questions, calibration error",+ top passage,448,0.06696211637820411,,
+qwen,"4 unused questions, error rate keeping the safest 50%",+ top passage,448,0.2544642857142857,,
+qwen,"3 unused questions, mean predicted risk","+ depths 1, 2, 4",448,0.48790403249301356,,
+qwen,"3 unused questions, Brier score","+ depths 1, 2, 4",448,0.18615035775176322,0.1668288052587708,0.20585050357103366
+qwen,"3 unused questions, calibration error","+ depths 1, 2, 4",448,0.05620260066826728,,
+qwen,"4 unused questions, error rate keeping the safest 50%","+ depths 1, 2, 4",448,0.26785714285714285,,
+qwen,"3 unused questions, mean predicted risk",+ other model,448,0.50040381331105,,
+qwen,"3 unused questions, Brier score",+ other model,448,0.17071836184244463,0.14906357117684818,0.19259251484398873
+qwen,"3 unused questions, calibration error",+ other model,448,0.028143945053500746,,
+qwen,"4 unused questions, error rate keeping the safest 50%",+ other model,448,0.23660714285714285,,
+qwen,"3 unused questions, mean predicted risk",+ top passage + other model,448,0.49825504278727756,,
+qwen,"3 unused questions, Brier score",+ top passage + other model,448,0.16595898043113508,0.14502489964260026,0.1866892615637755
+qwen,"3 unused questions, calibration error",+ top passage + other model,448,0.04574677733823682,,
+qwen,"4 unused questions, error rate keeping the safest 50%",+ top passage + other model,448,0.23660714285714285,,
+qwen,4 change in that error rate,+ top passage vs single-depth,448,-0.04017857142857145,-0.07360082181098349,0.0021899126208316934
+qwen,4 change in that error rate,"+ depths 1, 2, 4 vs single-depth",448,-0.0267857142857143,-0.06695488468065412,0.004494382022471905
+qwen,4 change in that error rate,+ other model vs single-depth,448,-0.0580357142857143,-0.10088399879007863,-0.0091324200913242
+qwen,4 change in that error rate,+ top passage + other model vs single-depth,448,-0.0580357142857143,-0.10046161685800785,-0.013886494252873582
