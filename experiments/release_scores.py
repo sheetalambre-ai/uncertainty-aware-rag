@@ -1,0 +1,27 @@
+"""Write data/v4_scores.csv: one row per question and model, numbers only (no question, passage or answer text).
+
+  python experiments/release_scores.py        (needs the raw answers in results/v4)
+
+Article titles are replaced by integer codes in the same sort order, so folds and bootstrap draws stay identical.
+"""
+import numpy as np
+import pandas as pd
+
+import v4_analyze as A
+from uncertainty_rag.controls import agreement
+
+KEEP = ["model", "split", "dataset", "id", "cluster", "answerable", "abstain", "f1_1", "f1_6", "error",
+        *(f"dis_{s}" for s in A.SIGNALS), "dis_top1", *A.single_depth(6)]
+
+parts = []
+for tag in ("flan", "qwen"):
+    for split in ("main", "confirm"):
+        d = A.load(tag, split).assign(model=tag, split=split)
+        d["dis_top1"] = [1 - agreement(a, b) for a, b in zip(d.answer, d.ans_1)]
+        parts.append(d)
+df = pd.concat(parts, ignore_index=True)
+df["cluster"] = np.unique(df.cluster.to_numpy(str), return_inverse=True)[1]
+path = A.ROOT / "data" / "v4_scores.csv"
+path.parent.mkdir(exist_ok=True)
+df[KEEP].to_csv(path, index=False, lineterminator="\n")
+print(f"{path.relative_to(A.ROOT)}: {len(df)} rows, {path.stat().st_size / 1e6:.1f} MB")
