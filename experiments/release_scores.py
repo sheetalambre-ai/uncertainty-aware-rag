@@ -2,7 +2,9 @@
 
   python experiments/release_scores.py        (needs the raw answers in results/v4)
 
-Article titles are replaced by integer codes in the same sort order, so folds and bootstrap draws stay identical.
+Article titles are replaced by integer codes in the same sort order, so bootstrap draws stay identical.
+`fold` records the study's cross-validation folds: GroupKFold breaks ties with an unstable sort, so other NumPy builds give
+other folds. Run this with the study's versions (NumPy 1.26.4, scikit-learn 1.4.2).
 """
 import numpy as np
 import pandas as pd
@@ -10,7 +12,7 @@ import pandas as pd
 import v4_analyze as A
 from uncertainty_rag.controls import agreement
 
-KEEP = ["model", "split", "dataset", "id", "cluster", "answerable", "abstain", "f1_1", "f1_6", "error",
+KEEP = ["model", "split", "dataset", "id", "cluster", "answerable", "abstain", "fold", "f1_1", "f1_6", "error",
         *(f"dis_{s}" for s in A.SIGNALS), "dis_top1", *A.single_depth(6)]
 
 parts = []
@@ -18,6 +20,10 @@ for tag in ("flan", "qwen"):
     for split in ("main", "confirm"):
         d = A.load(tag, split).assign(model=tag, split=split)
         d["dis_top1"] = [1 - agreement(a, b) for a, b in zip(d.answer, d.ans_1)]
+        answered = d[~d.abstain]
+        d["fold"] = pd.array([pd.NA] * len(d), dtype="Int64")
+        for f, (_, te) in enumerate(A.folds(answered)):
+            d.loc[answered.index[te], "fold"] = f
         parts.append(d)
 df = pd.concat(parts, ignore_index=True)
 df["cluster"] = np.unique(df.cluster.to_numpy(str), return_inverse=True)[1]

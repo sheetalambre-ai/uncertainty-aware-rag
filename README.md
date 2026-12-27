@@ -50,8 +50,9 @@ The check is imperfect in both directions, and the example documents show it:
 
 ## Check the results without a GPU
 
-[`data/v4_scores.csv`](data/README.md) holds the numeric scores for every question and model. This recomputes the headline results in under a minute
-and fails if any differs from the published tables. It also runs in CI.
+[`data/v4_scores.csv`](data/README.md) holds the numeric scores for every question and model. This recomputes the headline results in one to two minutes
+and fails if any differs from the published tables. It also runs in CI. It uses the cross-validation folds
+recorded in the file: other random folds move the fitted results by about .002.
 
 ```bash
 pip install -e ".[study]"

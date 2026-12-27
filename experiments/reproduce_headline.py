@@ -27,7 +27,15 @@ from uncertainty_rag.controls import cluster_bootstrap, stratified_auroc
 
 NAMES = {"flan": "flan-t5-base", "qwen": "Qwen2.5-1.5B"}
 CONTROLS = {"H1 nested - subset": "subset", "H2 nested - perm": "perm", "H3 nested - sample": "sample"}
-EXACT, FITTED = 1e-6, 2e-3  # regressions may differ slightly between solver builds
+EXACT, FITTED = 1e-6, 1e-4  # regressions may differ slightly between solver builds
+
+
+def recorded_folds(d):
+    """The study's folds. GroupKFold would split equal-sized clusters differently on another NumPy build."""
+    return [(np.flatnonzero(d.fold != f), np.flatnonzero(d.fold == f)) for f in range(5)]
+
+
+A.folds = recorded_folds
 
 
 def scores() -> pd.DataFrame:

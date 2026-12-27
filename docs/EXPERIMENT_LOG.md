@@ -126,3 +126,7 @@ every changed conclusion are listed in the paper's Appendix B. The earlier paper
 
 **Repository rebuilt for publication (2026-12-27).** Pilot code and results moved to `legacy/` and `uncertainty_rag/pilot/`; ten unused import wrappers removed (still in Git history). Added `uncertainty_rag/ask.py`,
 `data/v4_scores.csv`, `reproduce_headline.py` (10 of 10 headline results match) and CI. `plots/v4/fig2_contrasts` still showed the old H4 intervals and was redrawn from `analysis/v4_corrected`; the paper does not use that figure.
+
+**Folds depend on the NumPy build (2026-12-27).** CI on another machine gave slightly different regression results. `GroupKFold` orders equal-sized clusters with an unstable sort, so the same seed gives other folds with
+NumPy 2.2.6 than with the study's 1.26.4. With those folds, H4 is .0180 instead of .0199 (flan) and .0390 instead of .0395 (Qwen); C3 is .0054 instead of .0076 and .0013 instead of .0035. H1 to H3 fit nothing and are
+identical. No published number was changed. The study's folds are now recorded in `data/v4_scores.csv` and `reproduce_headline.py` uses them; its tolerance for fitted results went from .002 to .0001.
