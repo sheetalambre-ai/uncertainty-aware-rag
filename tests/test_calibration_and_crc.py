@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from uncertainty_rag.calibration import (
+from uncertainty_rag.pilot.calibration import (
     FEATURE_GROUPS,
     conformal_risk_control_cluster_threshold,
     evaluate_crc_single,

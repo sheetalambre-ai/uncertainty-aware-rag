@@ -1,4 +1,4 @@
-from uncertainty_rag.data_pipeline import (
+from uncertainty_rag.pilot.data_pipeline import (
     _stable_ctx_key,
     load_and_split_benchmark_corpus,
     load_benchmark_corpus,
@@ -77,7 +77,7 @@ def test_stable_ctx_key_is_process_deterministic():
         [
             sys.executable,
             "-c",
-            "from uncertainty_rag.data_pipeline import _stable_ctx_key; "
+            "from uncertainty_rag.pilot.data_pipeline import _stable_ctx_key; "
             "print(_stable_ctx_key('Normans', 'The Normans were a people.'))",
         ],
         env={**os.environ, "PYTHONHASHSEED": "987654321", "PYTHONPATH": "."},

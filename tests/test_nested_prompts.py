@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from uncertainty_rag.nested import build_nested_context, compute_cross_depth_stability
+from uncertainty_rag.pilot.nested import build_nested_context, compute_cross_depth_stability
 from uncertainty_rag.retriever import CandidatePool
 
 

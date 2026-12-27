@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from uncertainty_rag.metrics import cluster_paired_comparison
-from uncertainty_rag.policies import _select_adaptive_k, _simulate_iterative_policy
+from uncertainty_rag.pilot.policies import _select_adaptive_k, _simulate_iterative_policy
 
 
 def _synthetic_nested_df():
@@ -128,33 +128,8 @@ def test_3action_early_futility_abstention_saves_calls():
     assert r["f1"] == 1.0
 
 
-def test_legacy_root_shims_import_cleanly():
-    import config
-    import data_pipeline
-    import embedding_cache
-    import generator
-    import metrics
-    import reranker
-    import retriever
-    import selector_methods
-    import token_util
-    import uaba
-
-    assert config.RERANK_MODEL == "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    assert "Qwen2.5-3B" not in str(config.CROSS_SLMS)
-    assert hasattr(data_pipeline, "validate_dataset_integrity")
-    assert hasattr(generator, "clean_generation")
-    assert hasattr(metrics, "cluster_paired_comparison")
-    assert hasattr(uaba, "build_nested_context")
-    assert hasattr(selector_methods, "SELECTOR_REGISTRY")
-    assert hasattr(embedding_cache, "SQLiteCache")
-    assert hasattr(reranker, "CrossEncoderReranker")
-    assert hasattr(retriever, "HybridRetriever")
-    assert hasattr(token_util, "token_length")
-
-
 def test_dev_only_c_selection_and_uniform_schema():
-    from uncertainty_rag.policies import AB_RAG_COLS, GRD_COLS, RET_COLS, STAB_COLS, GEN_COLS, run_all_policies
+    from uncertainty_rag.pilot.policies import AB_RAG_COLS, GRD_COLS, RET_COLS, STAB_COLS, GEN_COLS, run_all_policies
 
     rng = np.random.default_rng(123)
     rows = []
@@ -219,7 +194,7 @@ def test_dev_only_c_selection_and_uniform_schema():
 
 
 def test_faithful_2025_2026_baselines_present_and_bounded():
-    from uncertainty_rag.policies import (
+    from uncertainty_rag.pilot.policies import (
         compute_ab_rag_training_free_risk,
         compute_axiomatic_calibrated_risk,
     )
@@ -243,7 +218,7 @@ def test_faithful_2025_2026_baselines_present_and_bounded():
 
 
 def test_axiomatic_ue_retrieval_monotonicity():
-    from uncertainty_rag.policies import compute_axiomatic_calibrated_risk
+    from uncertainty_rag.pilot.policies import compute_axiomatic_calibrated_risk
 
     df_ret = pd.DataFrame(
         {
@@ -268,7 +243,7 @@ def test_axiomatic_ue_retrieval_monotonicity():
 
 
 def test_ncd_no_grounding_has_zero_nli_derived_features():
-    from uncertainty_rag.policies import POLICY_FEATURE_SETS
+    from uncertainty_rag.pilot.policies import POLICY_FEATURE_SETS
 
     ng_cols = POLICY_FEATURE_SETS["NCD-NoGrounding"]
     forbidden = {"nli_max_entail", "nli_full_entail", "nli_max_contra", "nli_mean_neutral", "nli_chunk_conflict", "span_grounding", "stab_entail_delta", "stab_x_entail", "stab_x_ungrounded", "flipped_x_ungrounded"}

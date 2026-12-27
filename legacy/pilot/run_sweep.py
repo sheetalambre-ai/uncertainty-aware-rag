@@ -24,7 +24,7 @@ def main() -> None:
             depths=args.depths,
             max_context_tokens=512,
             output_dir="results",
-            analysis_dir="analysis",
+            analysis_dir="legacy/pilot/analysis",
             tag=f"seed_{seed}",
             seed=seed,
             skip_minicheck=args.skip_minicheck,

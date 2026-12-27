@@ -13,7 +13,7 @@ from run_nested_benchmark import _compute_paired_tests, _evaluate_depth_calibrat
 def evaluate_nested(
     tag: str,
     results_dir: str = "results",
-    analysis_dir: str = "analysis",
+    analysis_dir: str = "legacy/pilot/analysis",
     reference_policy: str = "NCD-Gate",
     seed: int = 42,
 ) -> None:
@@ -43,7 +43,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Evaluate nested benchmark outputs with cluster-paired stats")
     p.add_argument("--tag", type=str, default="flan_t5_portion")
     p.add_argument("--results-dir", type=str, default="results")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
     p.add_argument("--reference", type=str, default="NCD-Gate")
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()

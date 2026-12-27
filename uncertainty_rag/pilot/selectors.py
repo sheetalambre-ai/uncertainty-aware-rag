@@ -242,7 +242,7 @@ def select_topk(pool: CandidatePool, base_budget: int, cfg: ExperimentConfig) ->
     sel = _topk_fill(pool, base_budget, pool.rerank_scores)
     # If no single passage fits within base_budget, include top-1 trimmed to budget
     if not sel and len(pool) > 0 and base_budget > 0:
-        from uncertainty_rag.nested import _trim_to_token_budget
+        from uncertainty_rag.pilot.nested import _trim_to_token_budget
         top1 = int(np.argmax(pool.rerank_scores))
         trimmed = _trim_to_token_budget(pool.chunks[top1], base_budget)
         if trimmed:

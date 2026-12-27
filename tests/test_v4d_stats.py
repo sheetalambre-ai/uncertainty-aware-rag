@@ -19,7 +19,7 @@ import v4d_run as D  # noqa: E402
 import v4d_sim as V  # noqa: E402
 import v4d_stats as T  # noqa: E402
 import v4d_truncation as K  # noqa: E402
-from uncertainty_rag.controls import cluster_bootstrap, stratified_auroc  # noqa: E402
+from uncertainty_rag.controls import cluster_bootstrap  # noqa: E402
 
 
 @pytest.fixture(scope="module")

@@ -26,8 +26,8 @@ def _save(fig: plt.Figure, plots_dir: str, name: str) -> None:
 def generate_nested_plots(
     tag: str,
     results_dir: str = "results",
-    analysis_dir: str = "analysis",
-    plots_dir: str = "plots",
+    analysis_dir: str = "legacy/pilot/analysis",
+    plots_dir: str = "legacy/pilot/plots",
 ) -> None:
     _style()
     os.makedirs(plots_dir, exist_ok=True)
@@ -135,8 +135,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Generate NCD-Gate publication plots")
     p.add_argument("--tag", type=str, default="flan_t5_portion")
     p.add_argument("--results-dir", type=str, default="results")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
-    p.add_argument("--plots-dir", type=str, default="plots")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
+    p.add_argument("--plots-dir", type=str, default="legacy/pilot/plots")
     args = p.parse_args()
     generate_nested_plots(args.tag, args.results_dir, args.analysis_dir, args.plots_dir)
 

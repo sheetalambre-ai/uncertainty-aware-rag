@@ -15,15 +15,15 @@ import pandas as pd
 
 from uncertainty_rag.cache import SQLiteCache
 from uncertainty_rag.config import ExperimentConfig
-from uncertainty_rag.data_pipeline import (
+from uncertainty_rag.pilot.data_pipeline import (
     load_and_split_benchmark_corpus,
     load_benchmark_corpus,
     split_grouped_dev_cal_test,
 )
 from uncertainty_rag.grounding import MiniCheckEvaluator
-from uncertainty_rag.nested import build_nested_context
+from uncertainty_rag.pilot.nested import build_nested_context
 from uncertainty_rag.retriever import HybridRetriever
-from uncertainty_rag.selectors import run_selector
+from uncertainty_rag.pilot.selectors import run_selector
 from uncertainty_rag.token_util import set_tokenizer_for_model
 
 KEY_POLICIES = [
@@ -50,7 +50,7 @@ def main() -> None:
     p.add_argument("--n-per-dataset", type=int, default=30)
     p.add_argument("--max-context-tokens", type=int, default=512)
     p.add_argument("--results-dir", type=str, default="results")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
     p.add_argument("--split-mode", type=str, choices=("isolated", "legacy"), default="legacy")
     p.add_argument("--score-rq2", action="store_true", help="Also score RQ2 lock-in audit examples (depth_idx==1)")
     p.add_argument("--seed", type=int, default=42)

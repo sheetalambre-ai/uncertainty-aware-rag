@@ -7,14 +7,14 @@ import os
 
 import pandas as pd
 
-from uncertainty_rag.policies import run_all_policies
+from uncertainty_rag.pilot.policies import run_all_policies
 
 
 def tune_on_dev(
     tag: str,
     depths: list[int],
     results_dir: str = "results",
-    analysis_dir: str = "analysis",
+    analysis_dir: str = "legacy/pilot/analysis",
     seed: int = 42,
 ) -> pd.DataFrame:
     nested_df = pd.read_csv(os.path.join(results_dir, f"nested_raw_{tag}.csv"))
@@ -53,7 +53,7 @@ def main() -> None:
     p.add_argument("--tag", type=str, default="flan_t5_portion")
     p.add_argument("--depths", type=int, nargs="+", default=[1, 2, 4, 6])
     p.add_argument("--results-dir", type=str, default="results")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
     tune_on_dev(args.tag, args.depths, args.results_dir, args.analysis_dir, args.seed)

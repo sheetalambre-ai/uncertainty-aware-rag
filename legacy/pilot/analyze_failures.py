@@ -10,14 +10,14 @@ import pandas as pd
 
 from uncertainty_rag.cache import SQLiteCache
 from uncertainty_rag.config import ExperimentConfig
-from uncertainty_rag.data_pipeline import load_and_split_benchmark_corpus
+from uncertainty_rag.pilot.data_pipeline import load_and_split_benchmark_corpus
 from uncertainty_rag.grounding import MiniCheckEvaluator
-from uncertainty_rag.nested import build_nested_context
+from uncertainty_rag.pilot.nested import build_nested_context
 from uncertainty_rag.retriever import HybridRetriever
 from uncertainty_rag.token_util import set_tokenizer_for_model
 
 
-def extract_failures(tag: str, results_dir: str = "results/pilot_v2", analysis_dir: str = "analysis/pilot_v2") -> pd.DataFrame:
+def extract_failures(tag: str, results_dir: str = "results/pilot_v2", analysis_dir: str = "legacy/pilot/analysis/pilot_v2") -> pd.DataFrame:
     df = pd.read_csv(os.path.join(results_dir, f"nested_raw_{tag}.csv"))
     pol = pd.read_csv(os.path.join(results_dir, f"policies_test_{tag}.csv"))
     test = df[df["split"] == "test"].copy()
@@ -130,7 +130,7 @@ def run_minicheck_rq2_crosscheck(n_sg_sample: int = 16) -> None:
     scores = mc.score_batch(items)
     audit_df["minicheck_support"] = scores
     audit_df["mc_supported"] = (audit_df["minicheck_support"] >= 0.5).astype(int)
-    audit_df.to_csv("analysis/pilot_v2/rq2_minicheck_crosscheck_flan_t5_pilot_v2.csv", index=False)
+    audit_df.to_csv("legacy/pilot/analysis/pilot_v2/rq2_minicheck_crosscheck_flan_t5_pilot_v2.csv", index=False)
 
     print(f"\n=== MINICHECK RQ2 CROSS-CHECK ({time.perf_counter()-t0:.1f}s) ===")
     sum_df = audit_df.groupby("bucket", as_index=False).agg(

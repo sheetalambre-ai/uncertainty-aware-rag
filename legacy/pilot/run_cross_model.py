@@ -7,7 +7,7 @@ import os
 import pandas as pd
 
 from run_experiment import run_benchmark
-from uncertainty_rag.calibration import FEATURE_GROUPS, evaluate_uq_predictions, fit_and_predict_risk
+from uncertainty_rag.pilot.calibration import FEATURE_GROUPS, evaluate_uq_predictions, fit_and_predict_risk
 from uncertainty_rag.config import ExperimentConfig
 
 VERIFIED_CROSS_MODELS = [

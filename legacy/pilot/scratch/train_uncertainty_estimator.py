@@ -2,7 +2,7 @@
 
 That pickle silently overrode UABA's retrieval entropy signal in baseline comparisons
 and risked experimental contamination. All uncertainty models are now fit strictly inside
-`uncertainty_rag.policies` using GroupKFold cross-validation on the `dev` split only.
+`uncertainty_rag.pilot.policies` using GroupKFold cross-validation on the `dev` split only.
 """
 
 

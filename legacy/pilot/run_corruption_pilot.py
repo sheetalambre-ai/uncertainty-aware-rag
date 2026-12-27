@@ -17,17 +17,17 @@ import numpy as np
 import pandas as pd
 
 from uncertainty_rag.cache import SQLiteCache
-from uncertainty_rag.calibration import conformal_risk_control_cluster_threshold
+from uncertainty_rag.pilot.calibration import conformal_risk_control_cluster_threshold
 from uncertainty_rag.config import ExperimentConfig, set_all_seeds
-from uncertainty_rag.data_pipeline import (
+from uncertainty_rag.pilot.data_pipeline import (
     apply_retrieval_corruption,
     load_and_split_benchmark_corpus,
 )
 from uncertainty_rag.generator import SLMGenerator
 from uncertainty_rag.grounding import NLIGrounder
 from uncertainty_rag.metrics import auroc_score, exact_match_score, f1_score, is_abstention
-from uncertainty_rag.nested import build_nested_context, compute_cross_depth_stability
-from uncertainty_rag.policies import (
+from uncertainty_rag.pilot.nested import build_nested_context, compute_cross_depth_stability
+from uncertainty_rag.pilot.policies import (
     POLICY_FEATURE_SETS,
     _simulate_iterative_policy,
     _tune_futility_threshold,
@@ -51,7 +51,7 @@ def main() -> None:
     p.add_argument("--depths", type=int, nargs="+", default=[1, 2, 4])
     p.add_argument("--max-context-tokens", type=int, default=384)
     p.add_argument("--results-dir", type=str, default="results/multiseed")
-    p.add_argument("--analysis-dir", type=str, default="analysis/multiseed")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis/multiseed")
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
 

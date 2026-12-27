@@ -17,7 +17,6 @@ Policies:
 
 from __future__ import annotations
 
-import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -27,7 +26,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from uncertainty_rag.calibration import (
+from uncertainty_rag.pilot.calibration import (
     audit_crc_evaluation,
     conformal_risk_control_cluster_threshold,
     conformal_risk_control_threshold,

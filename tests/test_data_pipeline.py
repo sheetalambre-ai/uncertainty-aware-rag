@@ -1,4 +1,4 @@
-from uncertainty_rag.data_pipeline import (
+from uncertainty_rag.pilot.data_pipeline import (
     apply_retrieval_corruption,
     load_boolq,
     load_hotpotqa_multihop,

@@ -18,7 +18,7 @@ from typing import Dict, List
 import numpy as np
 import pandas as pd
 
-from uncertainty_rag.calibration import (
+from uncertainty_rag.pilot.calibration import (
     FEATURE_GROUPS,
     evaluate_crc_single,
     evaluate_crc_splits,
@@ -194,7 +194,7 @@ def run_crc_and_ood(df: pd.DataFrame, budget: int | None = None, seed: int = 42)
     return crc_df, ood_df
 
 
-def run_all_analysis(results_csv: str, analysis_dir: str = "analysis", tag: str = "main") -> None:
+def run_all_analysis(results_csv: str, analysis_dir: str = "legacy/pilot/analysis", tag: str = "main") -> None:
     os.makedirs(analysis_dir, exist_ok=True)
     df = pd.read_csv(results_csv)
     print(f"[Analysis] Loaded {len(df)} rows from {results_csv}")
@@ -252,7 +252,7 @@ def run_all_analysis(results_csv: str, analysis_dir: str = "analysis", tag: str 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--results", type=str, default="results/dc_uaba_main.csv")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
     p.add_argument("--tag", type=str, default="main")
     args = p.parse_args()
     run_all_analysis(args.results, args.analysis_dir, args.tag)

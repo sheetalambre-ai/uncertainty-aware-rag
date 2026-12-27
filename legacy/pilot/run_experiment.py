@@ -20,7 +20,7 @@ import pandas as pd
 from tqdm import tqdm
 
 from uncertainty_rag.cache import SQLiteCache
-from uncertainty_rag.calibration import (
+from uncertainty_rag.pilot.calibration import (
     FEATURE_GROUPS,
     evaluate_crc_splits,
     evaluate_uq_predictions,
@@ -28,7 +28,7 @@ from uncertainty_rag.calibration import (
     selective_risk_control_threshold,
 )
 from uncertainty_rag.config import ExperimentConfig, set_all_seeds
-from uncertainty_rag.data_pipeline import apply_retrieval_corruption, load_all_datasets
+from uncertainty_rag.pilot.data_pipeline import apply_retrieval_corruption, load_all_datasets
 from uncertainty_rag.generator import SLMGenerator
 from uncertainty_rag.grounding import MiniCheckEvaluator, NLIGrounder
 from uncertainty_rag.metrics import (
@@ -43,7 +43,7 @@ from uncertainty_rag.metrics import (
     rouge_l_score,
 )
 from uncertainty_rag.retriever import HybridRetriever
-from uncertainty_rag.selectors import run_selector
+from uncertainty_rag.pilot.selectors import run_selector
 from uncertainty_rag.token_util import set_tokenizer_for_model
 
 

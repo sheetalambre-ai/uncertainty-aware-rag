@@ -20,7 +20,7 @@ from typing import Any, Dict, List
 import numpy as np
 import pandas as pd
 
-from uncertainty_rag.data_pipeline import clean_text
+from uncertainty_rag.pilot.data_pipeline import clean_text
 from uncertainty_rag.metrics import exact_match_score, f1_score, is_abstention
 
 
@@ -39,7 +39,7 @@ def _load_squad_multiref_map() -> Dict[str, List[str]]:
 
 def verify_directory(
     results_dir: str = "results/multiseed",
-    analysis_dir: str = "analysis/multiseed",
+    analysis_dir: str = "legacy/pilot/analysis/multiseed",
 ) -> Dict[str, Any]:
     squad_refs = _load_squad_multiref_map()
     meta_files = sorted(glob.glob(os.path.join(results_dir, "run_meta_*.json")))

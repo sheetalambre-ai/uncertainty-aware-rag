@@ -24,7 +24,7 @@ import json
 import os
 import subprocess
 import time
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -33,9 +33,9 @@ from tqdm import tqdm
 from scipy.stats import fisher_exact
 
 from uncertainty_rag.cache import SQLiteCache
-from uncertainty_rag.calibration import evaluate_uq_predictions
+from uncertainty_rag.pilot.calibration import evaluate_uq_predictions
 from uncertainty_rag.config import ExperimentConfig, set_all_seeds
-from uncertainty_rag.data_pipeline import (
+from uncertainty_rag.pilot.data_pipeline import (
     load_and_split_benchmark_corpus,
     load_benchmark_corpus,
     split_grouped_dev_cal_test,
@@ -45,7 +45,6 @@ from uncertainty_rag.data_pipeline import (
 from uncertainty_rag.generator import SLMGenerator
 from uncertainty_rag.grounding import MiniCheckEvaluator, NLIGrounder
 from uncertainty_rag.metrics import (
-    auroc_score,
     aurc_score,
     cluster_paired_comparison,
     exact_match_score,
@@ -58,8 +57,8 @@ from uncertainty_rag.metrics import (
     multihop_title_recall,
     rouge_l_score,
 )
-from uncertainty_rag.nested import build_nested_context, compute_cross_depth_stability
-from uncertainty_rag.policies import (
+from uncertainty_rag.pilot.nested import build_nested_context, compute_cross_depth_stability
+from uncertainty_rag.pilot.policies import (
     POLICY_FEATURE_SETS,
     compute_ab_rag_training_free_risk,
     compute_axiomatic_calibrated_risk,
@@ -68,7 +67,7 @@ from uncertainty_rag.policies import (
     run_all_policies,
 )
 from uncertainty_rag.retriever import HybridRetriever
-from uncertainty_rag.selectors import run_selector
+from uncertainty_rag.pilot.selectors import run_selector
 from uncertainty_rag.token_util import set_tokenizer_for_model
 
 
@@ -857,15 +856,15 @@ def run_nested_experiment(
     disp = [c for c in ["policy", "f1", "f1_context_faithful", "em", "gold_recall", "minicheck_accepted_only", "coverage", "hallucinated", "unsupported_answer", "slm_calls", "nli_calls", "input_tokens_total", "generated_tokens_total", "total_latency_ms"] if c in summary_df.columns]
     print(summary_df[disp].round(3).to_string(index=False))
 
-    print(f"\n=== CALIBRATION / RISK-COVERAGE ABLATION (dev->test) ===")
+    print("\n=== CALIBRATION / RISK-COVERAGE ABLATION (dev->test) ===")
     print(cal_df[cal_df["subset"] == "all_depths"][["model_name", "auroc", "auprc", "ece", "adaptive_ece", "brier", "aurc", "e_aurc", "selected_c"]].round(4).to_string(index=False))
 
     if crc_rows:
-        print(f"\n=== CRC MARGINAL vs CONDITIONAL RISK AUDIT (cal->test) ===")
+        print("\n=== CRC MARGINAL vs CONDITIONAL RISK AUDIT (cal->test) ===")
         print(pd.DataFrame(crc_rows)[["mode", "alpha", "cal_sufficient", "crc_accept_rate", "final_coverage", "empirical_marginal_risk", "cluster_marginal_risk", "conditional_selective_risk", "overall_f1"]].round(4).to_string(index=False))
 
     if len(stab_diag_df):
-        print(f"\n=== CROSS-DEPTH STABILITY DIAGNOSTICS (test, all_transitions) ===")
+        print("\n=== CROSS-DEPTH STABILITY DIAGNOSTICS (test, all_transitions) ===")
         sd_all = stab_diag_df[stab_diag_df["transition_slice"] == "all_transitions"]
         print(sd_all[["stability_regime", "count", "mean_f1", "error_rate", "unanswerable_rate", "hallucination_rate", "mean_minicheck"]].round(3).to_string(index=False))
 
@@ -883,7 +882,7 @@ def main() -> None:
     p.add_argument("--depths", type=int, nargs="+", default=[1, 2, 4, 6])
     p.add_argument("--max-context-tokens", type=int, default=512)
     p.add_argument("--output-dir", type=str, default="results")
-    p.add_argument("--analysis-dir", type=str, default="analysis")
+    p.add_argument("--analysis-dir", type=str, default="legacy/pilot/analysis")
     p.add_argument("--tag", type=str, default="flan_t5_main")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--cost-penalty", type=float, default=0.025)

@@ -1,9 +1,8 @@
 import numpy as np
-import pytest
 
 from uncertainty_rag.config import ExperimentConfig
 from uncertainty_rag.retriever import CandidatePool
-from uncertainty_rag.selectors import (
+from uncertainty_rag.pilot.selectors import (
     compute_submodular_utility,
     dc_uaba_target_budget,
     run_selector,

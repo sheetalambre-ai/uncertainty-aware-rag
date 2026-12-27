@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from uncertainty_rag.calibration import selective_risk_control_threshold
+from uncertainty_rag.pilot.calibration import selective_risk_control_threshold
 from uncertainty_rag.controls import (
     agreement, auroc, cluster_bootstrap, control_orders, qa_f1, squad_normalize, stratified_auroc,
 )
@@ -108,7 +108,7 @@ def test_batched_token_stats_match_scalar_version():
 
 def test_clopper_pearson_solves_binomial_equation():
     from scipy.stats import binom
-    from uncertainty_rag.calibration import clopper_pearson_upper
+    from uncertainty_rag.pilot.calibration import clopper_pearson_upper
 
     for k, n in [(0, 10), (3, 40), (17, 60)]:
         assert binom.cdf(k, n, clopper_pearson_upper(k, n, 0.05)) == pytest.approx(0.05, rel=1e-6)

@@ -25,8 +25,8 @@ MODEL_FAMILIES: Dict[str, List[str]] = {
 
 def main() -> None:
     res_dir = "results/multiseed"
-    ana_dir = "analysis/multiseed"
-    plot_dir = "plots/multiseed"
+    ana_dir = "legacy/pilot/analysis/multiseed"
+    plot_dir = "legacy/pilot/plots/multiseed"
     os.makedirs(plot_dir, exist_ok=True)
 
     pol_agg_rows = []
