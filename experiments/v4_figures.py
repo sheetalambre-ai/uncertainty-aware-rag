@@ -1,4 +1,4 @@
-"""Figures for the v4 paper, drawn only from analysis/v4/<split>_*.csv."""
+"""Figures for the v4 study, drawn only from the saved tables in analysis/."""
 import sys
 from pathlib import Path
 
@@ -39,7 +39,9 @@ def forest(ax, labels, est, lo, hi, colors, fmt=".2f"):
 
 
 au = pd.read_csv(AN / f"{SPLIT}_auroc.csv")
-pr = pd.read_csv(AN / f"{SPLIT}_primary.csv")
+# The corrected file differs from the first analysis only in the H4 intervals (docs/STATS_VALIDATION_REPORT.md).
+FIXED = ROOT / "analysis" / "v4_corrected" / f"{SPLIT}_primary.csv"
+pr = pd.read_csv(FIXED if len(sys.argv) <= 2 and FIXED.exists() else AN / f"{SPLIT}_primary.csv")
 po = pd.read_csv(AN / f"{SPLIT}_policy.csv")
 tags = list(dict.fromkeys(au.model))
 
