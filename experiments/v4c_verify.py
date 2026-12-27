@@ -1,8 +1,9 @@
 """Recompute v4c scores from raw rows with separate code (shared: only the refusal rule), check the two samplers agree,
-and run two POST HOC combined models with sample10. Writes analysis/v4/samples10_posthoc.csv."""
+and run two POST HOC combined models with sample10. `--write` stores the table in analysis/v4/samples10_posthoc.csv."""
 import json
 import re
 import string
+import sys
 from collections import Counter, defaultdict
 
 import numpy as np
@@ -78,5 +79,6 @@ for t in ("flan", "qwen"):
     rows += [Z.contrast(t, f"{p} - {q}", p, q, sc, bt, y, st) for p, q in
              (("LR+s10+nested", "LR+s10"), ("LR+s10+a1", "LR+s10"), ("LR+nested", "LR+s10"))]
 R = pd.DataFrame(rows).drop(columns=["p", "smallest_margin", "equivalent"])
-R.to_csv(A.AN / "samples10_posthoc.csv", index=False)
+if "--write" in sys.argv:  # the stored table is published; checking must not change it
+    R.to_csv(A.AN / "samples10_posthoc.csv", index=False)
 print(R.round(3).to_string(index=False))
