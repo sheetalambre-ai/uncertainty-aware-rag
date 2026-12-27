@@ -1,3 +1,4 @@
+import pytest
 from uncertainty_rag.pilot.data_pipeline import (
     apply_retrieval_corruption,
     load_boolq,
@@ -7,6 +8,7 @@ from uncertainty_rag.pilot.data_pipeline import (
 )
 
 
+@pytest.mark.needs_datasets
 def test_squad_v2_stratification():
     cal, test = load_squad_v2(n_cal=4, n_test=6, seed=42, offline=True)
     assert len(cal) == 4 and len(test) == 6
@@ -19,6 +21,7 @@ def test_squad_v2_stratification():
             assert sum(c["is_gold"] for c in e["contexts"]) == 1
 
 
+@pytest.mark.needs_datasets
 def test_hotpotqa_multihop_and_partial():
     cal_m, test_m = load_hotpotqa_multihop(n_cal=2, n_test=4, seed=42, offline=True)
     assert len(cal_m) == 2 and len(test_m) == 4
@@ -32,6 +35,7 @@ def test_hotpotqa_multihop_and_partial():
     assert 0 in vals and 2 in vals
 
 
+@pytest.mark.needs_datasets
 def test_boolq_and_corruption():
     cal, test = load_boolq(n_cal=4, n_test=4, seed=42, offline=True)
     assert len(cal) == 4 and len(test) == 4

@@ -16,6 +16,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
 
 
+PILOT_DATASETS = ("squad_v2", "hotpot_qa", "google___boolq")
+
+
+def pytest_collection_modifyitems(items):
+    """The pilot's loader tests read the real datasets, offline. They are skipped where those are not downloaded."""
+    from datasets import config
+
+    if all((Path(config.HF_DATASETS_CACHE) / n).is_dir() for n in PILOT_DATASETS):
+        return
+    for item in items:
+        if item.get_closest_marker("needs_datasets"):
+            item.add_marker(pytest.mark.skip(reason="SQuAD v2, HotpotQA and BoolQ are not downloaded (python experiments/v4_setup.py)"))
+
+
 def stand_in_questions():
     from uncertainty_rag.controls import control_orders
 
@@ -42,10 +56,12 @@ def question_file(tmp_path_factory):
     if real and not os.environ.get("STAND_IN_QUESTIONS"):
         yield
         return
-    folder = tmp_path_factory.mktemp("questions")
-    (folder / "questions.jsonl").write_text("".join(json.dumps(q) + "\n" for q in stand_in_questions()), encoding="utf-8")
+    base, text = tmp_path_factory.mktemp("questions"), "".join(json.dumps(q) + "\n" for q in stand_in_questions())
+    for name in ("v4", "v4d"):
+        (base / name).mkdir()
+        (base / name / "questions.jsonl").write_text(text, encoding="utf-8")
     with pytest.MonkeyPatch.context() as m:
-        m.setattr(D, "STRONG", folder)
-        m.setattr(D, "OUT", folder)
-        m.setattr(V, "STRONG", folder)
+        m.setattr(D, "STRONG", base / "v4")
+        m.setattr(D, "OUT", base / "v4d")
+        m.setattr(V, "STRONG", base / "v4")
         yield

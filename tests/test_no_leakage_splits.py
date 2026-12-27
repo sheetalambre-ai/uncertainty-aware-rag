@@ -1,3 +1,4 @@
+import pytest
 from uncertainty_rag.pilot.data_pipeline import (
     _stable_ctx_key,
     load_and_split_benchmark_corpus,
@@ -8,6 +9,7 @@ from uncertainty_rag.pilot.data_pipeline import (
 )
 
 
+@pytest.mark.needs_datasets
 def test_full_passage_audit_and_zero_leakage_splits():
     corpus = load_benchmark_corpus(n_per_dataset=12, max_words=320, seed=42, offline=True)
     audit = validate_dataset_integrity(corpus)
@@ -36,6 +38,7 @@ def test_full_passage_audit_and_zero_leakage_splits():
     assert not (g_cal & g_test)
 
 
+@pytest.mark.needs_datasets
 def test_isolated_splits_zero_passage_leakage():
     dev, cal, test = load_and_split_benchmark_corpus(
         n_per_dataset=15,

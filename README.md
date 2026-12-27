@@ -124,7 +124,7 @@ Brackets are 95% intervals; bold is significant after correction.
 | `experiments/v4_*`, `v4c_*` | The study: generation, analysis, figures, independent recomputation |
 | `experiments/v4d_stats.py` | Bootstrap that refits every regression in each draw, solved in batches |
 | `experiments/v4d_*` | Simulations that test the statistics, and a planned extension to larger models that has **not** been run |
-| `tests/` | Unit and regression tests: `pip install -e ".[dev,study,pilot]"`, then `python -m pytest` |
+| `tests/` | Unit and regression tests: `pip install -e ".[dev,study,pilot]"`, then `python -m pytest`. Five pilot tests are skipped unless the datasets are downloaded |
 | `legacy/`, `uncertainty_rag/pilot/` | The withdrawn prototype and superseded pilot |
 
 More documents: [docs/README.md](docs/README.md).

@@ -34,7 +34,8 @@ include = ["uncertainty_rag*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --tb=short"
+addopts = "-q --tb=short -ra"
+markers = ["needs_datasets: reads the downloaded SQuAD v2, HotpotQA and BoolQ"]
 
 [tool.ruff]
 extend-exclude = ["ragenv", "archive", "results"]
