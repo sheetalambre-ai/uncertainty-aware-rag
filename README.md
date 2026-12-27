@@ -146,8 +146,10 @@ Regenerating the answers needs a 6 GB GPU and about 7 hours: [docs/REPRODUCE.md]
 - Two small models and three English question-answering datasets. Nothing here shows that the result carries over to larger models or other domains.
 - Random subsets often leave out the top passage, which explains part of H1. Among questions where the subsets happened to include it, the gap was +.035 (flan-t5) and .000 (Qwen).
 - The top-passage check was not shown to beat the other confidence scores on unused questions after correction (p = .35 and .09).
+- The signal may not be specific to retrieval depth. In an exploratory analysis, comparing with one answer from the *other* model detected errors better than all three depths on Qwen (+.042) and
+  gave no clear difference on flan-t5 (−.007, interval −.040 to +.025). This was found on questions already analysed and needs new ones to confirm.
 - Whether agreement adds to ten sampled answers is unresolved.
-- F1 mislabels some answers. In a sample of 170, one judge (the author) called 18 of the 120 answers it counted as wrong right, and 4 of the 50 it counted as right wrong.
+- F1 mislabels some answers. In a sample of 170, one annotator, not independent of the project, called 18 of the 120 answers it counted as wrong right, and 4 of the 50 it counted as right wrong.
 - H4's intervals were first too narrow and were corrected on 27 December. H4 held, while several secondary results lost significance ([report](docs/STATS_VALIDATION_REPORT.md)).
 
 ## Code
@@ -158,12 +160,15 @@ Regenerating the answers needs a 6 GB GPU and about 7 hours: [docs/REPRODUCE.md]
 | `uncertainty_rag/{retriever,reranker,generator,grounding}.py` | BM25 and dense retrieval, reranking, batched generation with token probabilities, entailment scoring |
 | `uncertainty_rag/{controls,metrics}.py` | Agreement, matched controls, AUROC, cluster bootstrap |
 | `experiments/v4_*`, `v4c_*` | The study: generation, analysis, figures, independent recomputation |
+| `experiments/v4e_*` | The anchored-control experiment |
+| `experiments/robustness.py` | Exploratory checks: a second model as the comparison, calibration, error rate at reduced coverage |
+| `experiments/make_results.py` | Fills the tables in `docs/RESULTS.md` from the result files |
 | `experiments/v4d_stats.py` | Bootstrap that refits every regression in each draw, solved in batches |
 | `experiments/v4d_*` | Simulations that test the statistics, and a planned extension to larger models that has **not** been run |
 | `tests/` | Unit and regression tests: `pip install -e ".[dev,study,pilot]"`, then `python -m pytest`. Five pilot tests are skipped unless the datasets are downloaded |
 | `legacy/`, `uncertainty_rag/pilot/` | The withdrawn prototype and superseded pilot |
 
-More documents: [docs/README.md](docs/README.md).
+All results: [docs/RESULTS.md](docs/RESULTS.md). Planned work: [docs/ROADMAP.md](docs/ROADMAP.md). Other documents: [docs/README.md](docs/README.md).
 
 ## Related work
 

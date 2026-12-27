@@ -33,3 +33,5 @@ jobs:
         run: test ! -f pytest.log || python -c "print('::error title=Tests::' + '%0A'.join(open('pytest.log').read().splitlines()[-40:]))"
       - name: Recompute the headline results from the released scores
         run: python experiments/reproduce_headline.py
+      - name: Check that the results page matches the result files
+        run: python experiments/make_results.py --check

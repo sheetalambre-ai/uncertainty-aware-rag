@@ -132,3 +132,10 @@ NumPy 2.2.6 than with the study's 1.26.4. With those folds, H4 is .0180 instead 
 identical. No published number was changed. The study's folds are now recorded in `data/v4_scores.csv` and `reproduce_headline.py` uses them; its tolerance for fitted results went from .002 to .0001.
 
 **Pilot outputs removed from the repository (2026-12-27).** At the author's request, the 118 tables and plots in `legacy/pilot/analysis` and `legacy/pilot/plots` are no longer tracked. They remain in Git history (`4b5c08e`) and on the author's computer.
+
+**Exploratory robustness checks (2026-12-27).** `robustness.py` uses the other model's six-passage answer as the comparison, and adds results per dataset, calibration and error at 50% coverage. Designed after all v4 results
+were seen, on both splits, so it is not confirmatory. `data/v4_scores.csv` gained the column `dis_other`; all other columns are identical. `v4c_verify.py` used to overwrite `analysis/v4/samples10_posthoc.csv` when run; it now
+writes only with `--write`. The published table was not changed.
+
+**v4e started (2026-12-27).** Plan and code were committed (`91f11dc`) and pushed before any answer was generated. Environment check on the pilot questions: flan-t5 reproduced 180 of 180 stored answers, Qwen 179 of 180.
+The plan set no pass mark; the one different answer is reported here, and its cause was not established. Generation was stopped after 300 flan-t5 questions because another program needed the GPU, and resumes from the saved rows.

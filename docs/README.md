@@ -2,6 +2,9 @@
 
 | Document | Contents |
 |---|---|
+| [RESULTS.md](RESULTS.md) | Every verified finding, including negative and exploratory ones |
+| [ROADMAP.md](ROADMAP.md) | Known weaknesses, next experiments with costs, engineering work |
+| [Main](../experiments/V4_PROTOCOL.md), [confirmation](../experiments/V4B_CONFIRM_PROTOCOL.md), [weaker retrieval](../experiments/V4C_PROTOCOL.md) and [anchored control](../experiments/V4E_PROTOCOL.md) plans | Method, controls and statistical tests of each study |
 | [REPRODUCE.md](REPRODUCE.md) | Every command from raw data to tables |
 | [STATS_VALIDATION_REPORT.md](STATS_VALIDATION_REPORT.md) | The interval correction, tested on simulated data |
 | [AUDIT_V4.md](AUDIT_V4.md) | What was wrong with the pilot and how the current study differs |
