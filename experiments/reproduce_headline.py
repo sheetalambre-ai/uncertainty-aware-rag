@@ -35,9 +35,6 @@ def recorded_folds(d):
     return [(np.flatnonzero(d.fold != f), np.flatnonzero(d.fold == f)) for f in range(5)]
 
 
-A.folds = recorded_folds
-
-
 def scores() -> pd.DataFrame:
     df = pd.read_csv(ROOT / "data" / "v4_scores.csv", float_precision="round_trip")
     return df[~df.abstain]
@@ -49,7 +46,7 @@ def transfer(old, new, cols):
         return np.column_stack([d[cols].to_numpy(float)] + [d.dataset == n for n in sorted(old.dataset.unique())])
 
     p = np.full(len(new), np.nan)
-    for _, te in A.folds(new):
+    for _, te in recorded_folds(new):
         tr = old[~old.cluster.isin(new.cluster.iloc[te])]
         m = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=2000))
         p[te] = m.fit(X(tr), tr.error).predict_proba(X(new.iloc[te]))[:, 1]
@@ -58,6 +55,7 @@ def transfer(old, new, cols):
 
 def check(args):
     tag, refit = args
+    A.folds = recorded_folds  # used by A.crossfit; set here so that importing this file changes nothing
     df = scores()
     main, new = (df[(df.model == tag) & (df.split == s)].reset_index(drop=True) for s in ("main", "confirm"))
     y, st, cl = main.error.to_numpy(), main.dataset.to_numpy(), main.cluster.to_numpy()

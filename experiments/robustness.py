@@ -15,7 +15,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-import reproduce_headline as R  # uses the recorded folds
+import reproduce_headline as R
 import v4_analyze as A
 import v4d_stats as T
 from uncertainty_rag.controls import auroc, cluster_bootstrap, stratified_auroc
@@ -52,6 +52,7 @@ def resample(df, n_boot, seed=0):
 
 
 def analyse(tag):
+    A.folds = R.recorded_folds  # used by A.crossfit
     df, rows = R.scores(), []
     df = df[df.model == tag].reset_index(drop=True)
     main, new = (df[df.split == s].reset_index(drop=True) for s in ("main", "confirm"))
