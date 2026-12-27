@@ -24,7 +24,7 @@ import v4_analyze as A
 import v4d_stats as T
 from uncertainty_rag.controls import cluster_bootstrap, stratified_auroc
 
-OUT = A.ROOT / "results" / "v4d_sim"
+STRONG, OUT = A.ROOT / "results" / "v4", A.ROOT / "results" / "v4d_sim"
 FEATURES = A.single_depth(6)
 SIG = ["nested", "subset", "perm", "sample"]
 
@@ -32,7 +32,7 @@ SIG = ["nested", "subset", "perm", "sample"]
 @lru_cache
 def study_design(per_dataset=400):
     by = {}
-    for q in A.read_jsonl(A.ROOT / "results" / "v4" / "questions.jsonl"):
+    for q in A.read_jsonl(STRONG / "questions.jsonl"):
         if q["split"] == "main":
             by.setdefault(q["dataset"], []).append((q["id"], q["dataset"], q["cluster"], sum(0 in s for s in q["subsets"])))
     return pd.DataFrame([r for v in by.values() for r in v[:per_dataset]], columns=["id", "dataset", "cluster", "top_in_subsets"])
