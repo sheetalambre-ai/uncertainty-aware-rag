@@ -1,77 +1,142 @@
-# NCD-Gate (`uncertainty-aware-rag` v0.3.0)
+# Is a RAG answer safer when it survives more passages?
 
-> [!NOTE]
-> **Current study: v4 (December 2026).** It replaces the v0.2-v0.3.1 evidence below, whose main test was confounded ([AUDIT_V4.md](AUDIT_V4.md)).
-> Finding: answer agreement over nested retrieval depths detects errors better than random subsets or reordering at equal generation
-> count on both models, and better than three samples on one. One extra call on the top passage matches the full three-depth signal
-> within +/-0.03 AUROC on unused questions. The signal did not improve adaptive stopping.
-> Limits: with weaker retrieval the advantage over random subsets halves and is significant on flan-t5 only. Whether the signal adds to ten samples is not
-> established. Intervals were corrected on 2026-12-27 ([STATS_VALIDATION_REPORT.md](STATS_VALIDATION_REPORT.md)). Project status: [PROJECT_AUDIT.md](PROJECT_AUDIT.md). Reproduce with [REPRODUCE_V4.md](REPRODUCE_V4.md).
-> Paper: [paper/v4/main.tex](paper/v4/main.tex). Plans: [V4](experiments/V4_PROTOCOL.md), [V4b](experiments/V4B_CONFIRM_PROTOCOL.md), [V4c](experiments/V4C_PROTOCOL.md).
-> Next steps: [ROADMAP_V4.md](ROADMAP_V4.md).
+[![CI](https://github.com/sheetalambre-ai/uncertainty-aware-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/sheetalambre-ai/uncertainty-aware-rag/actions/workflows/ci.yml)
 
-> [!IMPORTANT]
-> **Status: Audited, tested (`30` unit/regression tests), leakage-free pilot v2 complete across 2 Apache-2.0 SLMs.**
-> Full-scale GPU evaluation (`n >= 800`/dataset, uncontaminated evaluation splits, open-domain retrieval, 3rd model `SmolLM2-1.7B-Instruct`) is intentionally deferred — see [FULL_SCALE_ROADMAP.md](FULL_SCALE_ROADMAP.md).
-> **Do not cite the original prototype's headline "15.55% F1 improvement" claim** — see [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) and [PILOT_RESULTS.md](PILOT_RESULTS.md).
+A retrieval-augmented (RAG) system reads its top passages and answers. If the answer stays the same with 1, 2, 4 and 6 passages, it is tempting
+to trust it. This project tests that idea against proper controls on 1,800 questions and two small models, and turns the part that held up into a command.
 
-This repository audits, repairs, and extends `uncertainty-aware-rag` into **NCD-Gate** (**N**ested **C**ross-**D**epth Stability × Grounding Gate), a reproducible, zero-leakage testbed comparing adaptive retrieval, RAG uncertainty estimators, and conformal abstention methods from 2024–2026 literature.
+**What I found**
 
----
+- Agreement across depths does detect wrong answers, better than random subsets or reordered passages at the same number of extra generations.
+- **Most of that comes from one cheap check: does the answer match the one from the top passage alone?** On 600 unused questions, that check
+  and the full set of depths were equivalent within ±.03 AUROC, once combined with the model's other confidence scores.
+- When the two answers match, about 1 in 3 is still wrong. When they differ, about 2 in 3. It is a warning light, not a guarantee.
+- It did not improve deciding when to stop retrieving, and it weakens when retrieval is worse.
 
-## 1. Documentation Index
+> **Correction.** The first version of this repository (June 2026) claimed a "statistically significant 15.55% F1 improvement" for a method called UABA.
+> That claim is withdrawn: an audit found data leakage and evaluation faults behind it ([audit](docs/history/RESEARCH_AUDIT.md)). A second pilot was
+> also set aside because its main test was confounded ([why](docs/AUDIT_V4.md)). The old code and results are kept in [`legacy/`](legacy/README.md).
 
-| Document | Contents |
-| :--- | :--- |
-| **[RESEARCH_AUDIT.md](RESEARCH_AUDIT.md)** | Full audit (original `0a4ef35`, v0.2.0, v0.3.0), ethical & licensing audit, verified 2024–2026 prior-art table, genuine research gap, and formal mathematical hypotheses (**H1–H3**) |
-| **[PILOT_RESULTS.md](PILOT_RESULTS.md)** | Complete **Pilot v2** results (`flan-t5-base` `n_test=120`, `Qwen2.5-1.5B-Instruct` `n_test=24`), cluster-bootstrap 95% CIs, Holm-adjusted paired tests, CRC audit, RQ1–RQ5 answers, and negative findings |
-| **[FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)** | Quantitative 5-category failure-case breakdown, verbatim examples (`"Cobham-Edmonds"` cross-model adversarial FP, NLI FN), interaction-feature ablation leak fix, and **Go / No-Go Verdict** |
-| **[REPRODUCIBILITY.md](REPRODUCIBILITY.md)** | Exact offline environment, frozen configs, split manifests, SQLite cache schema, CLI commands, and output directory map |
-| **[EXPERIMENT_LOG.md](EXPERIMENT_LOG.md)** | Chronological timestamped audit/experiment log with durations, failures, cancellations, and decisions |
-| **[FULL_SCALE_ROADMAP.md](FULL_SCALE_ROADMAP.md)** | GPU-ready plan, contamination fixes, open-domain pools, statistical power calculations, and publication criteria |
-| **[DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md)** | Verified MIT / Apache-2.0 models and CC BY-SA 3.0/4.0 datasets (plus excluded assets) |
+## Try it
 
----
+Python 3.10 to 3.12. A GPU is optional. The first run downloads about 1.3 GB of models.
 
-## 2. What Was Completed vs. Deferred
-
-- **Completed (v0.3.0):**
-  - Split-first **zero-leakage** dataset loading (`load_and_split_benchmark_corpus` + `validate_zero_split_leakage` verifying `0` ID, group, supporting-passage, and distractor overlap across splits).
-  - Strictly nested prefix prompt construction (`uncertainty_rag/nested.py`) — `0` prompts `>512` tokens on `flan_t5_pilot_v2`.
-  - Fixed `UABA-Orig` / `CAR` budget-cap bug (`max(cfg.max_budget, base_budget)`).
-  - Realistic uncached latency tracking inside SQLite cache for `NLIGrounder` and `CrossEncoderReranker`.
-  - Dev-only `GroupKFold` Brier-score `C` tuning + Split **Cluster-CRC** & explicit marginal-vs-conditional audit.
-  - Scientifically faithful 2025–2026 baselines: `Adaptive-k` (Taguchi et al., EMNLP 2025), **training-free `AB-RAG-TF`** (Kamthan, 2026), `AB-RAG (Learned)`, `Sufficient-Context-Gate` (Joren et al., ICLR 2025 proxy), `Axiomatic-UE Gate` (Soudani et al., ACL 2025 Findings proxy).
-  - Ethical metrics: `minicheck_accepted_only` (prevents abstention-inflated grounding), `unsupported_answer` (tracks ungrounded errors on answerables), and dual `f1_context_faithful` (addresses `hotpotqa_fullwiki` `0`-supporting label conflict).
-  - **`30` unit & regression tests** under `tests/`.
-- **Pilot Evidence (Not Full-Scale Publication Proof):**
-  - `flan_t5_pilot_v2` (`n_test=120`): `NCD-Gate` tied #1 F1 (`0.617`) with significant token & uncached-latency reductions vs `AB-RAG-TF` (`0.612`, `−333` tok, `−4.87s`) and `Sufficient-Context-Gate` (`0.617`, `−190` tok, `−2.47s`), and beat training-free `AB-RAG-TF`/`Axiomatic-UE` on AUROC (`0.667` vs `0.585`/`0.583`, 95% CIs exclude 0). **No significant F1 gain** (`p_holm=1.0`).
-  - `qwen15b_pilot_v2` (`n_test=24`): **Negative policy-F1 result** (`Confidence-Only` / `AB-RAG-TF` `0.575` vs `NCD-Gate` `0.533`, 1-question diff), while `Confidence-Only` AUROC collapsed (`0.473`) vs `NCD-Gate` (`0.836`, CI excludes 0) and removing grounding hurt significantly (`−0.157`).
-  - **RQ2 confound caught:** Raw `Stable + Ungrounded` is heavily confounded by `"unknown"` abstentions (`88.9%` on Qwen!) and NLI false negatives; non-abstaining Fisher tests are **not significant** (`p=0.248` Flan-T5, `p=0.231` Qwen).
-- **Deferred to GPU:** Replacing `hotpotqa_multihop` (`train` split) to eliminate Flan/pretraining contamination, open-domain retrieval pools (`N≥1000`), `n_test ≥ 1,100` & `n_cal ≥ 200` clusters, `SmolLM2-1.7B-Instruct` full run, `SeaKR` / `AdaCAD`, non-DeBERTa verifier + human audit, and retrieval-corruption sweeps.
-
----
-
-## 3. Quick Start (Offline-Safe)
-
-```powershell
-$env:TRANSFORMERS_OFFLINE='1'; $env:HF_HUB_OFFLINE='1'; $env:HF_DATASETS_OFFLINE='1'
-
-# 1. Run all 30 unit & regression tests
-python -m pytest -v
-
-# 2. Re-evaluate Pilot A from saved CSVs (~5 min incl. frontier sweep & bootstrap CIs)
-python run_nested_benchmark.py --model google/flan-t5-base --n-per-dataset 60 --depths 1 2 4 6 --max-context-tokens 384 --output-dir results/pilot_v2 --analysis-dir analysis/pilot_v2 --tag flan_t5_pilot_v2 --seed 42 --split-mode isolated --re-eval-only
-
-# 3. Prior v0.2.0 Qwen portion command (corrected: actual run used n_per_dataset=6)
-# python run_nested_benchmark.py --model Qwen/Qwen2.5-1.5B-Instruct --n-per-dataset 6 --depths 1 2 4 --max-context-tokens 320 --skip-minicheck --split-mode legacy --tag qwen15b_portion
+```bash
+git clone https://github.com/sheetalambre-ai/uncertainty-aware-rag
+cd uncertainty-aware-rag
+python -m venv .venv
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e .
+python -m uncertainty_rag.ask --docs examples/docs "How wide is the mirror of the main telescope?"
 ```
 
-Full commands for every pilot run and plot are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+```text
+Answer:             2.4 metres
+Top passage alone:  2.4 metres
+Agreement:          1.00
+Check:              same answer from the top passage
+In the study:       33% of answers in this group were wrong (benchmark questions, not your documents)
+Passages, best first: observatory.md, weather.md, staff.txt, staff.txt, observatory.md, weather.md
+```
 
----
+`--docs` takes any folder of `.txt` and `.md` files. Other options: `--model`, `--yes-no`, `--json`, `--offline`.
 
-## 4. License Notice
+The check is imperfect in both directions, and the example documents show it:
 
-- **Source code:** MIT License ([LICENSE](LICENSE)).
-- **Derived dataset artifacts** (`results/**/*.csv` containing verbatim questions/answers from `squad_v2`, `hotpot_qa`, `boolq`): subject to **CC BY-SA 4.0 / 3.0** attribution and ShareAlike terms (see [DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md)). Local `cache/dc_uaba_cache.sqlite` is gitignored and must not be redistributed.
+| Question | Answer | Top passage alone | Check says | Truth |
+|---|---|---|---|---|
+| When could the public first visit the site run by Ines Okafor? | 1981 | unknown | answers differ | **1981 is right**: the question needs two passages |
+| Did the spectrograph come into use before 2006? (`--yes-no`) | yes | yes | same answer | **Wrong**: it was first used in 2011 |
+
+## Check the results without a GPU
+
+[`data/v4_scores.csv`](data/README.md) holds the numeric scores for every question and model. This recomputes the headline results in under a minute
+and fails if any differs from the published tables. It also runs in CI.
+
+```bash
+pip install -e ".[study]"
+python experiments/reproduce_headline.py            # add --refit for the H4 intervals (slower)
+```
+
+Regenerating the answers needs a 6 GB GPU and about 7 hours: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+## The experiment
+
+```mermaid
+flowchart LR
+    Q[Question] --> R[Retrieve 50 passages<br/>bge-small] --> X[Rerank, keep 6<br/>MiniLM cross-encoder]
+    X --> M[Main answer<br/>all 6 passages]
+    X --> N[Nested<br/>top 1, 2, 4]
+    X --> S[Random subsets<br/>1, 2, 4 passages]
+    X --> P[Reordered<br/>6 passages, 3 times]
+    X --> T[Sampled answers<br/>temperature 1, 3 times]
+    M --> A{Agreement with<br/>the main answer}
+    N --> A
+    S --> A
+    P --> A
+    T --> A
+    A --> E[How well does low agreement<br/>predict a wrong answer? AUROC]
+```
+
+Every signal gets exactly three extra generations, so none wins by asking the model more often. Token costs do differ: reordering and sampling read all six passages each time.
+
+- **Data:** 400 questions each from SQuAD v2, BoolQ and HotpotQA, plus 600 unused ones for confirmation.
+- **Models:** flan-t5-base and Qwen2.5-1.5B-Instruct.
+- **Error:** token F1 below 0.5 against the reference answers. Refusals are left out of the main analysis.
+- **Statistics:** AUROC averaged within dataset, 2,000 bootstrap draws over articles or passages, Holm correction over all eight tests.
+  Plans were written and hashed before the main answers were generated ([v4](experiments/V4_PROTOCOL.md), [confirmation](experiments/V4B_CONFIRM_PROTOCOL.md),
+  [weaker retrieval](experiments/V4C_PROTOCOL.md)).
+
+### Results
+
+![Differences in AUROC between nested agreement and each control](plots/v4/fig2_contrasts.png)
+
+*The grey band marks differences too small to matter (±.03), fixed before the results.*
+
+| Nested agreement compared with | flan-t5-base | Qwen2.5-1.5B | Verdict |
+|---|---|---|---|
+| Random subsets (H1) | **+.132** [.090, .172] | **+.113** [.069, .158] | better |
+| Reordered passages (H2) | **+.075** [.045, .107] | **+.057** [.016, .096] | better |
+| Sampled answers (H3) | +.015 [−.022, .053] | **+.065** [.025, .104] | better on Qwen only |
+| Other confidence scores, when added to them (H4) | **+.020** [.003, .036] | **+.040** [.012, .067] | small gain |
+| The top-passage check alone, both added to those scores, unused questions | +.008 [−.008, .023] | +.003 [−.016, .023] | equivalent within ±.03 |
+
+Brackets are 95% intervals; bold is significant after correction.
+
+**Weaker retrieval (BM25 only).** The advantage over random subsets halves (+.069 and +.064) and stays significant on flan-t5 only. The gain over the other confidence scores is no longer significant.
+
+## Limits
+
+- Two small models and three English question-answering datasets. Nothing here shows that the result carries over to larger models or other domains.
+- Random subsets often leave out the top passage, which explains part of H1. Among questions where the subsets happened to include it, the gap was +.035 (flan-t5) and .000 (Qwen).
+- The top-passage check was not shown to beat the other confidence scores on unused questions after correction (p = .35 and .09).
+- Whether agreement adds to ten sampled answers is unresolved.
+- F1 mislabels some answers. In a sample of 170, one judge (the author) called 18 of the 120 answers it counted as wrong right, and 4 of the 50 it counted as right wrong.
+- H4's intervals were first too narrow and were corrected on 27 December. H4 held, while several secondary results lost significance ([report](docs/STATS_VALIDATION_REPORT.md)).
+
+## Code
+
+| Path | Contents |
+|---|---|
+| `uncertainty_rag/ask.py` | The command above |
+| `uncertainty_rag/{retriever,reranker,generator,grounding}.py` | BM25 and dense retrieval, reranking, batched generation with token probabilities, entailment scoring |
+| `uncertainty_rag/{controls,metrics}.py` | Agreement, matched controls, AUROC, cluster bootstrap |
+| `experiments/v4_*`, `v4c_*` | The study: generation, analysis, figures, independent recomputation |
+| `experiments/v4d_stats.py` | Bootstrap that refits every regression in each draw, solved in batches |
+| `experiments/v4d_*` | Simulations that test the statistics, and a planned extension to larger models that has **not** been run |
+| `tests/` | Unit and regression tests: `pip install -e ".[dev,study,pilot]"`, then `python -m pytest` |
+| `legacy/`, `uncertainty_rag/pilot/` | The withdrawn prototype and superseded pilot |
+
+More documents: [docs/README.md](docs/README.md).
+
+## Related work
+
+- [Uncertainty Quantification in Retrieval Augmented Question Answering](https://arxiv.org/abs/2502.18108): predicts how useful each passage is.
+- [Uncertainty Quantification for Retrieval-Augmented Reasoning](https://arxiv.org/abs/2510.11483): perturbs multi-step retrieval and reasoning.
+- [Diagnosing Retrieval-State Lock-In in RAG](https://arxiv.org/abs/2606.22728): when stable answers are confidently wrong.
+
+I found no earlier work with this set of matched controls, but the search was short, not systematic.
+
+## Licence
+
+Code: [MIT](LICENSE). Question identifiers and scores derive from CC BY-SA datasets: see [data/README.md](data/README.md) and [docs/DATA_AND_MODEL_LICENSES.md](docs/DATA_AND_MODEL_LICENSES.md).

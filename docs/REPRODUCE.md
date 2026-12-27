@@ -1,7 +1,8 @@
-# Reproducing `paper/v4`
+# Reproducing the study
 
 Covers the three studies in the paper: v4 (main), v4b (confirmation), v4c (weaker retrieval, ten samples).
-The older `REPRODUCIBILITY.md` describes the superseded pilot.
+The older [REPRODUCIBILITY.md](history/REPRODUCIBILITY.md) describes the superseded pilot. To check the headline results without a GPU, run
+`python experiments/reproduce_headline.py`. The paper is an unpublished draft and is not in this repository, so the last table step works only where `paper/v4` exists.
 
 ## 1. Environment
 Python 3.10, an NVIDIA GPU with at least 6 GB, about 16 GB RAM and 10 GB disk. Commands use a bash shell (Git Bash on Windows).
@@ -56,4 +57,4 @@ Paper: in `paper/v4`, run `pdflatex main`, `bibtex main`, then `pdflatex main` t
 
 ## 5. Not included
 `results/` is git-ignored. It contains dataset text (SQuAD, BoolQ and HotpotQA are CC BY-SA), so check
-`DATA_AND_MODEL_LICENSES.md` before publishing it. Without it, section 2 must be rerun.
+[DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md) before publishing it. Without it, section 2 must be rerun.

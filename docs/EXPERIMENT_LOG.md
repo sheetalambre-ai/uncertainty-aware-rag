@@ -123,3 +123,6 @@ Family check enlarged from 120 and 60 to 400 and 200 families, before any family
 every changed conclusion are listed in the paper's Appendix B. The earlier paper is in `archive/paper_v4_before_corrected_intervals/`; `analysis/v4` is untouched.
 
 **Project audit (2026-12-27).** `PROJECT_AUDIT.md`: finish the two-model paper, do not run v4d as planned. No decision by the author yet; the v4d protocol stays unlocked.
+
+**Repository rebuilt for publication (2026-12-27).** Pilot code and results moved to `legacy/` and `uncertainty_rag/pilot/`; ten unused import wrappers removed (still in Git history). Added `uncertainty_rag/ask.py`,
+`data/v4_scores.csv`, `reproduce_headline.py` (10 of 10 headline results match) and CI. `plots/v4/fig2_contrasts` still showed the old H4 intervals and was redrawn from `analysis/v4_corrected`; the paper does not use that figure.

@@ -1,6 +1,6 @@
 # v4d statistics: what changed, why, and whether it works
 
-2026-12-27, branch `v4d-stats-fixes` (nothing committed). No model was run for this report, nothing was uploaded, and the full experiment was not started.
+2026-12-27. No model was run for this report, nothing was uploaded, and the full experiment was not started.
 "v4" is the published-style original study; "v4d" is the planned extension to other models.
 
 ## Verdict
@@ -119,6 +119,6 @@ The paper's remaining regression intervals (change between retrievals, explorato
 ## Before launch
 
 1. Independent review of the protocol and of `v4d_stats.py`, `v4d_analyze.py`, `v4d_truncation.py` and the simulator.
-2. Decide whether to launch at all: `PROJECT_AUDIT.md` recommends against it.
+2. Decide whether to launch at all. The expected answer is weak: it would mostly repeat known results and probably leave the top-passage question open.
 3. Time half precision on Kaggle: the present estimate is 30-35 GPU hours against a 30-hour weekly limit.
 4. Lock the protocol, then launch.

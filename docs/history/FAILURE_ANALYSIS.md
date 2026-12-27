@@ -48,7 +48,7 @@ Both SLMs **AND** DeBERTa NLI were fooled by the exact same SQuAD v2 adversarial
 
 - **Flan-T5 (`n_test=120`):** Adding the 3 non-abstaining interaction features slightly increased `NCD-Gate` policy F1 (`0.617 → 0.620`, EM `0.542 → 0.550`, `unsupported_answer 0.117 → 0.075`), while leaving calibration AUROC essentially unchanged (`0.6667 → 0.6648`, AURC `0.3071 → 0.3081`).
 - **Qwen2.5-1.5B (`n_test=24`):** `NCD-Gate` AUROC moved `0.8361 → 0.8260` (Brier improved `0.1739 → 0.1666`, adaptive-ECE improved `0.1742 → 0.1343`).
-- **Critical Ablation Leak Caught & Fixed:** Putting `stab_x_*` and `stab_entail_delta` inside `STAB_COLS` inadvertently leaked NLI entailment into `NCD-NoGrounding`, temporarily jumping Qwen's `NCD-NoGrounding` AUROC from `0.6791 → 0.8345`. Fixed immediately in [policies.py](file:///c:/Users/Sheetal/Desktop/Code/uncertainty-rag/uncertainty_rag/policies.py) by excluding `_NLI_DERIVED_STAB` from `NCD-NoGrounding`, guarded by a new regression test (`test_ncd_no_grounding_has_zero_nli_derived_features`).
+- **Critical Ablation Leak Caught & Fixed:** Putting `stab_x_*` and `stab_entail_delta` inside `STAB_COLS` inadvertently leaked NLI entailment into `NCD-NoGrounding`, temporarily jumping Qwen's `NCD-NoGrounding` AUROC from `0.6791 → 0.8345`. Fixed immediately in [policies.py](../../uncertainty_rag/pilot/policies.py) by excluding `_NLI_DERIVED_STAB` from `NCD-NoGrounding`, guarded by a new regression test (`test_ncd_no_grounding_has_zero_nli_derived_features`).
 
 ---
 

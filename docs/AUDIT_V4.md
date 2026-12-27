@@ -61,4 +61,4 @@ varies order at fixed k and [R2C](https://arxiv.org/abs/2510.11483) perturbs rea
 abstract describes varying k. [Ansari and Agrahari](https://arxiv.org/abs/2610.22615) vary k but study perplexity, not
 answer change. So the open question is: **at equal generation count, does following the retrieval
 ranking give a better error signal than any other perturbation?** `experiments/V4_PROTOCOL.md` tests it. The result: yes, against
-random subsets and reordering on both models; against resampling on Qwen only. See `ROADMAP_V4.md` and `paper/v4/main.tex`.
+random subsets and reordering on both models; against resampling on Qwen only. See [the roadmap](history/ROADMAP_V4.md) and `paper/v4/main.tex`.

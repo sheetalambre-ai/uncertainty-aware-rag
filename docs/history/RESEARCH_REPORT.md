@@ -42,7 +42,7 @@ All 7 categories have been fixed in `uncertainty_rag/` and legacy root modules n
 
 ## 3. Data Integrity & Zero-Leakage Protocol
 
-All datasets and models carry verified permissive licenses (see [DATA_AND_MODEL_LICENSES.md](DATA_AND_MODEL_LICENSES.md)):
+All datasets and models carry verified permissive licenses (see [DATA_AND_MODEL_LICENSES.md](../DATA_AND_MODEL_LICENSES.md)):
 - **Models:** `BAAI/bge-small-en-v1.5` (MIT), `cross-encoder/ms-marco-MiniLM-L-6-v2` (Apache 2.0), `google/flan-t5-base` (Apache 2.0), `Qwen/Qwen2.5-1.5B-Instruct` (Apache 2.0), `MoritzLaurer/deberta-v3-base-mnli-fever-anli` (MIT), `lytang/MiniCheck-DeBERTa-v3-Large` (MIT, **strictly held out** evaluator).
 - **Datasets (`analysis/dataset_audit.csv`, full passages `max_words=320`):**
 
